@@ -52,7 +52,8 @@ a.collect();
 * `Value`，转换后的数据。
 
 ```js
-Canal.of([ 1, 2, 3 ]).map(function(d, i){
+Canal.of([ 1, 2, 3 ])
+.map(function(d, i){
   return [i, d]; // 将每一个数据转换为一个Pair，Key为序号，Value为数据本身。
 }).collect();
 ```
@@ -90,8 +91,9 @@ Canal.of([ 1, 2, 2, 3 ]).distinct().collect();
 `pred: (data) -> Boolean`，筛选算子，当且仅当`data`需要被保留时返回`true`。
 
 ```js
-Canal.of([ 1, 2, 3 ]).filter(function(d) {
-  return d > 1;
+Canal.of([ 1, 2, 3 ])
+.filter(function(d) {
+  return d > 1; // 保留所有取值大于1的数据
 }).collect();
 ```
 ```js
