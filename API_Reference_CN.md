@@ -6,6 +6,9 @@
 
 Pair在Canal中特指长度为2的数组，其中第一个元素为Key，第二个为Value。<br />
 注：目前，Canal仅支持将基础类型作为Key。
+```js
+["a", 1] // Key为"a"、Value为1的一个Pair
+```
 
 ### Lambda表达式
 
@@ -43,7 +46,7 @@ a.collect();
 
 >对数据进行映射转换。
 
-`fn: (data[,index]) -> Value`，映射函数。
+`fn: (data[,index]) -> Value`，映射算子。
 * `data`，数据本身；
 * `index`，数据的序号（从0开始计）；
 * `Value`，转换后的数据。
@@ -57,4 +60,25 @@ Canal.of([ 1, 2, 3 ]).map(function(d, i){
 [0, 1]
 [1, 2]
 [2, 3]
+```
+
+### distinct([cmp])
+
+> 去除数据中的重复项。
+
+`cmp: (a,b) -> Int`，比较算子，当且仅当a与b相同时返回0；<br />
+> 默认比较算子为
+> ```js
+> function(a, b) {
+>   return a === b ? 0 : 1;
+> }
+> ```
+
+```js
+Canal.of([ 1, 2, 2, 3 ]).distinct().collect()
+```
+```js
+1
+2
+3
 ```
