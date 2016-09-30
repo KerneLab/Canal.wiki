@@ -19,7 +19,7 @@ Pair在Canal中特指长度为2的数组，其中第一个元素为Key，第二�
 
 ### 可选参数
 
-一些函数为了使用上的方便，允许在调用时不指定具体取值，下文中使用`[]`表示其为可选。
+一些函数为了使用上的方便，允许在调用时不指定具体取值，本文使用`[]`表示其为可选。
 > `(data[,index]) -> Value`，表示该lambda表达式至少接受一个参数，第二个参数index为可选。
 
 ## 常用方法
@@ -42,11 +42,11 @@ a.collect();
 
 ## 中间转换
 
-### map(fn)
+### map(mapper)
 
 >对数据进行映射转换。
 
-`fn: (data[,index]) -> Value`，映射算子。
+`mapper: (data[,index]) -> Value`，映射算子。
 * `data`，数据本身；
 * `index`，数据的序号（从0开始计）；
 * `Value`，转换后的数据。
@@ -66,7 +66,7 @@ Canal.of([ 1, 2, 3 ]).map(function(d, i){
 
 > 去除数据中的重复项。
 
-`cmp: (a,b) -> Int`，比较算子，当且仅当a与b相同时返回0；<br />
+`cmp: (a,b) -> Integer`，比较算子，当且仅当a与b相同时返回0；<br />
 > 默认比较算子为
 > ```js
 > function(a, b) {
@@ -81,4 +81,58 @@ Canal.of([ 1, 2, 2, 3 ]).distinct().collect();
 1
 2
 3
+```
+
+### filter(pred)
+
+> 对数据进行筛选。
+
+`pred: (data) -> Boolean`，筛选算子，当且仅当`data`需要被保留时返回`true`。
+
+```js
+Canal.of([ 1, 2, 3 ]).filter(function(d) {
+  return d > 1;
+}).collect();
+```
+```js
+2
+3
+```
+
+### first([num])
+
+> 保留前`num`个数据。
+
+`num: Integer`，需要保留的数据个数，默认为1。
+
+```js
+Canal.of([ 1, 2, 3 ]).first(2).collect();
+```
+```js
+1
+2
+```
+
+### flatMap(mapper)
+
+> 将数据映射为一个列表，进入canal的下游。
+
+`mapper: (data[,index]) -> Array`
+* `data`，数据本身；
+* `index`，数据的序号（从0开始计）；
+* `Array`，转换后的数据列表。
+
+```js
+Canal.of([1, 2, 3])
+.flatMap(function(d) {
+  return [d, d + 0.5]; // 将单个数据扩展为本身以及一个额外的数据
+}).collect();
+```
+```js
+1
+1.5
+2
+2.5
+3
+3.5
 ```
