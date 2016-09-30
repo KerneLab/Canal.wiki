@@ -42,26 +42,7 @@ a.collect();
 
 ## 中间转换
 
-### map(mapper)
-
->对数据进行映射转换。
-
-`mapper: (data[,index]) -> Value`，映射算子。
-* `data`，数据本身；
-* `index`，数据的序号（从0开始计）；
-* `Value`，转换后的数据。
-
-```js
-Canal.of([ 1, 2, 3 ])
-.map(function(d, i){
-  return [i, d]; // 将每一个数据转换为一个Pair，Key为序号，Value为数据本身。
-}).collect();
-```
-```js
-[0, 1]
-[1, 2]
-[2, 3]
-```
+Canal定义了一组中间转换操作，这些操作只会返回一个新的Canal实例，以便衔接后续的操作，而不会即时对操作进行计算；真正进行计算则需要调用终结计算操作，下文均以`collect()`作为终结操作来说明转换的数据结果。
 
 ### distinct([cmp])
 
@@ -138,3 +119,25 @@ Canal.of([1, 2, 3])
 3
 3.5
 ```
+
+### map(mapper)
+
+>对数据进行映射转换。
+
+`mapper: (data[,index]) -> Value`，映射算子。
+* `data`，数据本身；
+* `index`，数据的序号（从0开始计）；
+* `Value`，转换后的数据。
+
+```js
+Canal.of([ 1, 2, 3 ])
+.map(function(d, i){
+  return [i, d]; // 将每一个数据转换为一个Pair，Key为序号，Value为数据本身。
+}).collect();
+```
+```js
+[0, 1]
+[1, 2]
+[2, 3]
+```
+
