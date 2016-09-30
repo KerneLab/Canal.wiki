@@ -54,7 +54,7 @@ a.collect();
 ```js
 Canal.of([ 1, 2, 3 ]).map(function(d, i){
   return [i, d]; // 将每一个数据转换为一个Pair，Key为序号，Value为数据本身。
-}).collect()
+}).collect();
 ```
 ```js
 [0, 1]
@@ -75,7 +75,7 @@ Canal.of([ 1, 2, 3 ]).map(function(d, i){
 > ```
 
 ```js
-Canal.of([ 1, 2, 2, 3 ]).distinct().collect()
+Canal.of([ 1, 2, 2, 3 ]).distinct().collect();
 ```
 ```js
 1
