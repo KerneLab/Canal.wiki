@@ -1,0 +1,5 @@
+h1. 术语引入
+
+h2. Pair
+
+p. Pair在Canal中特指长度为2的数组，其中首个元素为Key，第二个为Value。
