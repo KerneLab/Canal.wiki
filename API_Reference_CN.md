@@ -56,8 +56,8 @@ Javascript中的基础数据类型都满足不变性，但一些高级数据结�
 
 ### 泛型
 
-通常意义上讲，Javascript是一门弱类型语言，本文也不会就Javascript的具体类型作过多的讨论。<br />
-但在一些场合下，数据的结构是非常值得进行标注的，以便对所处理数据结构进行明确的说明，本文使用`<>`标注泛型：
+通常意义上讲，Javascript是一门弱类型语言，本文也不会就Javascript的具体类型作过多的讨论；<br />
+但在一些场合下，数据的含义是非常值得进行标注的，本文借用泛型标记`<T>`来标注数据的含义。
 
 > 例如，一个Canal实例当前的承载的数据类型是`[String, Integer]`，则标注为`Canal<[String, Integer]>`
 
@@ -68,11 +68,11 @@ Javascript中的基础数据类型都满足不变性，但一些高级数据结�
 
 ## 常用方法
 
-### Canal.of(source)
+### Canal.of(source): Canal<Value>
 
 > 使用一个数组作为数据源构造一个Canal实例。
 
-`source: Array`，数据源。
+`source: Array<Value>`，数组型数据源。
 
 ```js
 var a = Canal.of([ 1, 2, 3 ]);
@@ -83,6 +83,49 @@ a.collect();
   1,
   2,
   3
+]
+```
+
+### Canal.of(source): Canal<Value>
+
+> 使用一个函数作为无穷的数据源构造一个Canal实例。
+
+`source: ([index]) -> Value`，数据生成算子。
+
+* `index: Integer`，触发此生成计算的序号（从0开始计）。
+
+```js
+var a = Canal.of(function(i) {
+  return i + 1;
+});
+a.take(3);
+```
+```js
+[
+  1,
+  2,
+  3
+]
+```
+
+### Canal.of(source): Canal<[Key, Value]>
+
+> 将一个对象中的K/V转换为一系列Pair，作为数据源构造一个Canal实例。
+
+`source: Object<Key, Value>`，数据源。
+
+```js
+var a = Canal.of(
+{
+  "A": 0,
+  "B": 1
+});
+a.collect();
+```
+```js
+[
+  ["A", 0],
+  ["B", 1]
 ]
 ```
 
