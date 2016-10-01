@@ -345,3 +345,22 @@ Canal.of([
   ["1", 2]
 ]
 ```
+
+### offset(skip,limit)
+
+> 跳过上游的前`skip`个数据，并最多传输`limit`个数据给下游。<br />
+> 注：虽然`offset(skip,null)`可以替代`skip(num)`操作，但由于两者实现方式上的差异，如果仅仅只需要跳过某些数据，建议使用`skip(num)`以获得更高的性能；类似地，`first(num)`的性能要略优于`offset(0,num)`。
+
+`skip: Integer`，跳过的数据个数；<br />
+`limit: Integer`，最多下传的数据个数，负数或者`null`表示不限制。
+
+```js
+Canal.of([1, 2, 3, 4])
+.offset(1, 2).collect();
+```
+```js
+[
+  2,
+  3
+]
+```
