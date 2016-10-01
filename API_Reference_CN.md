@@ -504,7 +504,7 @@ Canal.of([1, 2, 3])
 6
 ```
 
-### take(num)
+### take(num): Integer
 
 > 收集前`num`个数据到一个数组中，并返回该数组。
 
