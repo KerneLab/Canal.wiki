@@ -355,8 +355,7 @@ Canal.of([
 `limit: Integer`，最多下传的数据个数，负数或者`null`表示不限制。
 
 ```js
-Canal.of([1, 2, 3, 4])
-.offset(1, 2).collect();
+Canal.of([1, 2, 3, 4]).offset(1, 2).collect();
 ```
 ```js
 [
