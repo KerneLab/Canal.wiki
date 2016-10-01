@@ -314,3 +314,34 @@ Canal.of([
   "4:_"
 ]
 ```
+
+### mapValues(mapper[,kop[,vop]])
+
+> 将Pair的值进行映射，通常用于处理`groupByKey()`后的数据。
+
+`mapper: (data) -> Value`，将Pair的值转换为Value。
+* `data`，Pair中的Value。
+`kop`，对上游数据的Key识别算子，默认为`Kop`；<br />
+`vop`，对上游数据的Value识别算子，默认为`Vop`。
+
+```js
+Canal.of([
+  [0, 1],
+  [1, 2],
+  [0, 3]
+]).groupByKey()
+.mapValues(function(arr){
+  var sum = 0;
+  for(i in arr) {
+    sum += arr[i];
+  }
+  return sum; // 对组内数据进行求和
+}).collect();
+```
+```js
+[
+  ["0", 4],
+  ["1", 2]
+]
+```
+
