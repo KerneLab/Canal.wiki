@@ -426,7 +426,7 @@ Canal.of([1, 2, 3, 4]).skip(2).collect();
 > 对数据进行排序。
 
 `asc: Boolean`，`true`表示按照升序排序，`false`表示按降序排序，默认为`true`；<br />
-`cmp: (a,b) -> Number`，比较算子，当`a`小于`b`时返回负数，当`a`大于`b`时返回正数，当`a`等于`b`时返回`0`，默认为Javascript默认比较算子。
+`cmp: (a,b) -> Number`，比较算子，当`a`小于`b`时返回负数，当`a`大于`b`时返回正数，当`a`等于`b`时返回`0`，默认为Javascript内置比较算子。
 
 ```js
 Canal.of([3, 4, 2, 1]).sortBy().collect();
