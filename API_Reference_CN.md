@@ -11,13 +11,13 @@ Pair在Canal中特指长度为2的数组，其中第一个元素为Key，第二�
 注：目前，Canal仅支持将String类型作为Key；<br />
 由于Javascript会将其他类型转换为String存储为Key，因此强行将其他类型作为Key，可能导致不符合预期的结果；<br />
 因此，对于非String的Key，建议在具体场合下自定义Key识别算子，返回对应的String。<br />
-记默认的Key识别算子为`Kop`：
+默认的Key识别算子记为`Kop`：
 ```js
 Kop = function(pair) {
   return pair[0];
 }
 ```
-记默认的Value识别算子为`Vop`：
+默认的Value识别算子记为`Vop`：
 ```js
 Vop = function(pair) {
   return pair[1];
