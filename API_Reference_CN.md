@@ -439,3 +439,47 @@ Canal.of([3, 4, 2, 1]).sortBy().collect();
   4
 ]
 ```
+
+## 终结操作
+
+### collect(): Array
+
+> 收集Canal中的数据到一个数组中，并返回该数组。
+
+```js
+Canal.of([1, 2, 3]).collect();
+```
+```js
+[
+  1,
+  2,
+  3
+]
+```
+
+### count(): Integer
+
+> 计算并返回Canal中数据的个数。
+
+```js
+Canal.of([1, 2, 3]).count();
+```
+```js
+3
+```
+
+### countByValue([vop]): Map<value,count>
+
+> 收集各值与其个数的对应关系到一个映射对象中，并返回该对象。
+
+`vop: (data) -> Value`，数据的Value识别算子，默认为`Vop`。
+
+```js
+Canal.of([1, 1, 2]).countByValue();
+```
+```js
+{
+  "1": 2,
+  "2": 1
+}
+```
