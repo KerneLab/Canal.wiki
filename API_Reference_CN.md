@@ -378,3 +378,29 @@ Canal.of([1, 2, 3]).reverse().collect();
   1
 ]
 ```
+
+### rightJoin(right[,keyL[,keyR[,valL[,valR]]]])
+
+> 与另一个Canal实例做相等右外连接，join的结果形如`[Key, [Option<ValueL>, ValueR]]`。
+
+`right: Canal`，另一个Canal实例，右侧数据；<br />
+`keyL: (data) -> Key`，左侧数据（本Canal）的Key识别算子，默认为`Kop`；<br />
+`keyR: (data) -> Key`，右侧数据（彼Canal）的Key识别算子，默认为`Kop`；<br />
+`valL: (data) -> Value`，左侧数据（本Canal）的Value识别算子，默认为`Vop`；<br />
+`valR: (data) -> Value`，右侧数据（彼Canal）的Value识别算子，默认为`Vop`。
+
+```js
+Canal.of([
+  [0, 1],
+  [2, 2]
+]).leftJoin(Canal.of([
+  [0, "a"],
+  [1, "b"]
+])).collect();
+```
+```js
+[
+  ["0", [Some(1), "a"]],
+  ["1", [None, "b"]]
+]
+```
