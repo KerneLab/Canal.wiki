@@ -5,7 +5,7 @@
 ### Pair、Key与Value
 
 Pair在Canal中特指长度为2的数组，其中第一个元素为Key，第二个为Value，简记为`[K, V]`。<br />
-注：目前，Canal仅支持将基础类型作为Key。
+注：目前，Canal仅支持将基础类型作为Key；由于Javascript会将高级数据类型转换为String存储为Key，因此强行将高级类型作为Key，可能导致不符合预期的结果。
 ```js
 ["a", 1] // Key为"a"、Value为1的一个Pair
 ```
