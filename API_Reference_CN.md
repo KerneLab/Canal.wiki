@@ -267,11 +267,11 @@ Canal.of([
 `mapper: (data[,index]) -> Value`，映射算子。
 * `data`，数据本身；
 * `index`，数据的序号（从0开始计）；
-* `Value`，转换后的数据。
+* `Value`，映射后的数据。
 
 ```js
 Canal.of([ 1, 2, 3 ])
-.map(function(d, i){
+.map(function(d, i) {
   return [i, d]; // 将每一个数据转换为一个Pair，Key为序号，Value为数据本身。
 }).collect();
 ```
@@ -280,5 +280,37 @@ Canal.of([ 1, 2, 3 ])
   [0, 1],
   [1, 2],
   [2, 3]
+]
+```
+
+### mapJoint(mapper)
+
+> 对join结果进行映射转换。
+
+`mapper: (valL[,valR[,key]]) -> Value`，joint映射算子。
+* `valL`，左侧join值；
+* `valR`，右侧join值；
+* `key`，join的Key；
+* `Value`，映射后的数据。
+
+```js
+Canal.of([
+  [0, 1],
+  [1, 2],
+  [0, 3],
+  [2, 4]
+]).leftJoin(Canal.of([
+  [0, "a"],
+  [1, "b"]
+])).mapJoint(function(left, right) {
+   return left + ":" + right.or("_"); // 如果右侧未关联到值，则补为"_"。
+}).collect();
+```
+```js
+[
+  "1:a",
+  "3:a",
+  "2:b",
+  "4:_"
 ]
 ```
