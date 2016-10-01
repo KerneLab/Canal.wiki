@@ -9,7 +9,7 @@ Pair在Canal中特指长度为2的数组，其中第一个元素为Key，第二�
 ["a", 1] // Key为"a"、Value为1的一个Pair
 ```
 注：目前，Canal仅支持将String类型作为Key；<br />
-由于Javascript会将其他类型转换为String存储为Key，因此强行将其他类型作为Key，可能导致不符合预期的结果；<br />
+由于Javascript会将其他类型转换为String存储为Key，强行将其他类型作为Key，可能导致不符合预期的结果；<br />
 因此，对于非String的Key，建议在具体场合下自定义Key识别算子，返回对应的String。<br />
 默认的Key识别算子记为`Kop`：
 ```js
@@ -51,7 +51,7 @@ Javascript中的基础数据类型都满足不变性，但一些高级数据结�
 ### 可选参数
 
 一些函数为了使用上的便利，允许在调用时不指定具体取值，本文使用`[]`表示其为可选。
-> `(data[,index]) -> Value`，表示该lambda表达式至少接受一个参数，第二个参数index为可选。
+> `(data[,index]) -> Value`，表示该Lambda表达式至少接受一个参数，第二个参数index为可选。
 
 ## 常用方法
 
@@ -77,12 +77,12 @@ a.collect();
 
 Canal定义了一组中间转换操作，这些操作只会返回一个新的Canal实例，以便衔接后续的操作，而不会即时对操作进行计算，亦即所谓的惰性计算；真正进行计算则需要调用终结计算操作，下文均以`collect()`作为终结操作来说明数据转换的结果。
 
-### distinct([cmp])
+### distinct([eq])
 
 > 去除数据中的重复项。
 
-`cmp: (a,b) -> Number`，比较算子，当且仅当a与b相同时返回0；<br />
-> 默认比较算子为
+`eq: (a,b) -> Number`，判等算子，当且仅当a与b相同时返回0；<br />
+> 默认判等算子为
 > ```js
 > function(a, b) {
 >   return a === b ? 0 : 1;
@@ -137,7 +137,7 @@ Canal.of([ 1, 2, 3 ]).first(2).collect();
 
 ### flatMap(mapper)
 
-> 将数据映射为一个列表，进入canal的下游。
+> 将单个数据映射为一个列表进入下游。
 
 `mapper: (data[,index]) -> Array`
 * `data`，数据本身；
@@ -184,8 +184,8 @@ This is c
 
 > 将数据根据Key进行分组，具有相同Key的数据将归集到同一个数组中。
 
-`kop: (data) -> Key`，Key识别算子，默认为`Kop`；<br />
-`vop: (data) -> Value`，Value识别算子，默认为`Vop`。
+`kop: (data) -> Key`，Key的识别算子，默认为`Kop`；<br />
+`vop: (data) -> Value`，Value的识别算子，默认为`Vop`。
 
 ```js
 Canal.of([
@@ -346,27 +346,9 @@ Canal.of([
 ]
 ```
 
-### offset(skip,limit)
-
-> 跳过上游的前`skip`个数据，并最多传输`limit`个数据给下游。<br />
-> 注：虽然`offset(skip,null)`可以替代`skip(num)`操作，但由于两者实现方式上的差异，如果仅仅只需要跳过某些数据，建议使用`skip(num)`以获得更好的性能；类似地，`first(num)`的性能略优于`offset(0,num)`。
-
-`skip: Integer`，跳过的数据个数；<br />
-`limit: Integer`，最多下传的数据个数，负数或者`null`表示不限制。
-
-```js
-Canal.of([1, 2, 3, 4]).offset(1, 2).collect();
-```
-```js
-[
-  2,
-  3
-]
-```
-
 ### reverse()
 
-> 反转上游数据的顺序传输给下游。
+> 将上游数据的顺序反转后传输给下游。
 
 ```js
 Canal.of([1, 2, 3]).reverse().collect();
