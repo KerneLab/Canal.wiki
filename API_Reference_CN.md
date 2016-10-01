@@ -483,3 +483,39 @@ Canal.of([1, 1, 2]).countByValue();
   "2": 1
 }
 ```
+
+### reduce(init, reducer): R
+
+> 对数据进行归约，并返回归约得到最终的值。
+
+`init: R`，归约的初始值；<br />
+`reducer: (last, data) -> R`，归约算子。
+* `last: R`，上一次归约的结果，初次归约取值为init；
+* `data: Value`，本次归约所需要处理的数据；
+* `R`，归约返回的数据。
+
+```js
+Canal.of([1, 2, 3])
+.reduce(0, function(last, data) {
+  return last + data;
+});
+```
+```js
+6
+```
+
+### take(num)
+
+> 收集前`num`个数据到一个数组中，并返回该数组。
+
+`num: Integer`，需要收集的数据个数。
+
+```js
+Canal.of([1, 2, 3]).take(2);
+```
+```js
+[
+  1,
+  2
+]
+```
