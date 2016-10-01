@@ -320,7 +320,6 @@ Canal.of([
 > 将Pair的值进行映射，通常用于处理`groupByKey()`后的数据。
 
 `mapper: (data) -> Value`，将Pair的值转换为Value。
-
 * `data`，Pair中的Value。
 
 `kop`，对上游数据的Key识别算子，默认为`Kop`；<br />
@@ -346,4 +345,3 @@ Canal.of([
   ["1", 2]
 ]
 ```
-
