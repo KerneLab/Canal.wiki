@@ -393,7 +393,7 @@ Canal.of([1, 2, 3]).reverse().collect();
 Canal.of([
   [0, 1],
   [2, 2]
-]).leftJoin(Canal.of([
+]).rightJoin(Canal.of([
   [0, "a"],
   [1, "b"]
 ])).collect();
