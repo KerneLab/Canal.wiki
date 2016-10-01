@@ -201,11 +201,11 @@ Canal.of([
 ]
 ```
 
-### join(another[,keyL[,keyR[,valL[,valR]]]])
+### join(right[,keyL[,keyR[,valL[,valR]]]])
 
 > 与另一个Canal实例做相等内连接，join的结果形如`[Key, [ValueL, ValueR]]`。
 
-`another: Canal`，另一个Canal实例；<br />
+`right: Canal`，另一个Canal实例，右侧数据；<br />
 `keyL: (data) -> Key`，左侧数据（本Canal）的Key识别算子，默认为`Kop`；<br />
 `keyR: (data) -> Key`，右侧数据（彼Canal）的Key识别算子，默认为`Kop`；<br />
 `valL: (data) -> Value`，左侧数据（本Canal）的Value识别算子，默认为`Vop`；<br />
@@ -215,7 +215,8 @@ Canal.of([
 Canal.of([
   [0, 1],
   [1, 2],
-  [0, 3]
+  [0, 3],
+  [2, 4]
 ]).join(Canal.of([
   [0, "a"],
   [1, "b"]
@@ -226,6 +227,36 @@ Canal.of([
   ["0", [1, "a"]],
   ["0", [3, "a"]],
   ["1", [2, "b"]]
+]
+```
+
+### leftJoin(right[,keyL[,keyR[,valL[,valR]]]])
+
+> 与另一个Canal实例做相等左外连接，join的结果形如`[Key, [ValueL, Option<ValueR>]]`。
+
+`right: Canal`，另一个Canal实例，右侧数据；<br />
+`keyL: (data) -> Key`，左侧数据（本Canal）的Key识别算子，默认为`Kop`；<br />
+`keyR: (data) -> Key`，右侧数据（彼Canal）的Key识别算子，默认为`Kop`；<br />
+`valL: (data) -> Value`，左侧数据（本Canal）的Value识别算子，默认为`Vop`；<br />
+`valR: (data) -> Value`，右侧数据（彼Canal）的Value识别算子，默认为`Vop`。
+
+```js
+Canal.of([
+  [0, 1],
+  [1, 2],
+  [0, 3],
+  [2, 4]
+]).leftJoin(Canal.of([
+  [0, "a"],
+  [1, "b"]
+])).collect();
+```
+```js
+[
+  ["0", [1, Some("a")]],
+  ["0", [3, Some("a")]],
+  ["1", [2, Some("b")]],
+  ["2", [4, None]]
 ]
 ```
 
