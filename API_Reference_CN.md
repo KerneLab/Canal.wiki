@@ -27,9 +27,9 @@ Vop = function(pair) {
 ### Lambda表达式
 
 本文采用如下记法来表示一个Lambda表达式：
-> `(in) -> out`，表示接受一个参数，并返回一个值。<br />
-> `(in1,in2) -> Void`，表示接受两个参数，但不返回任何值。<br />
-> `() -> out`，表示不接受任何参数，但返回一个值。<br />
+> * `(in) -> out`，表示接受一个参数，并返回一个值；
+> * `(in1,in2) -> Void`，表示接受两个参数，但不返回任何值；
+> * `() -> out`，表示不接受任何参数，但返回一个值。
 
 ### 不变性
 
@@ -198,6 +198,34 @@ Canal.of([
 [
   ["0", [1, 3]],
   ["1", [2]]
+]
+```
+
+### join(another[,keyL[,keyR[,valL[,valR]]]])
+
+> 与另一个Canal实例做相等内连接，join的结果形如`[Key, [ValueL, ValueR]]`。
+
+`another: Canal`，另一个Canal实例；<br />
+`keyL: (data) -> Key`，左侧数据（本Canal）的Key识别算子，默认为`Kop`；<br />
+`keyR: (data) -> Key`，右侧数据（彼Canal）的Key识别算子，默认为`Kop`；<br />
+`valL: (data) -> Value`，左侧数据（本Canal）的Value识别算子，默认为`Vop`；<br />
+`valR: (data) -> Value`，右侧数据（彼Canal）的Value识别算子，默认为`Vop`。
+
+```js
+Canal.of([
+  [0, 1],
+  [1, 2],
+  [0, 3]
+]).join(Canal.of([
+  [0, "a"],
+  [1, "b"]
+])).collect();
+```
+```js
+[
+  ["0", [1, "a"]],
+  ["0", [3, "a"]],
+  ["1", [2, "b"]]
 ]
 ```
 
