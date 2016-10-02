@@ -67,7 +67,7 @@ Javascript中的基础数据类型都满足不变性，但一些高级数据结�
 
 ## 常用方法
 
-### Canal.of(source): Canal<Value>
+### Canal.of(source): Canal\<Value\>
 
 > 使用一个数组作为数据源构造一个Canal实例。
 
@@ -85,7 +85,7 @@ a.collect();
 ]
 ```
 
-### Canal.of(source): Canal<Value>
+### Canal.of(source): Canal\<Value\>
 
 > 使用一个函数作为无穷的数据源构造一个Canal实例。
 
@@ -506,7 +506,7 @@ Canal.of([1, 2, 3]).count();
 3
 ```
 
-### countByValue([vop]): Map<value,count>
+### countByValue([vop]): Map\<value,count\>
 
 > 收集各值与其个数的对应关系到一个映射对象中，并返回该对象。
 
@@ -542,7 +542,7 @@ Canal.of([1, 2, 3])
 6
 ```
 
-### take(num): Integer
+### take(num): Array
 
 > 收集前`num`个数据到一个数组中，并返回该数组。
 
@@ -579,7 +579,7 @@ Canal.pairsOfMap({
 ]
 ```
 
-### Canal.mapOfPairs(pairs): Object<Key, Value>
+### Canal.mapOfPairs(pairs): Object\<Key, Value\>
 
 > 将一个Pair数组转换为映射对象。
 
