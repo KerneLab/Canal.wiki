@@ -556,3 +556,43 @@ Canal.of([1, 2, 3]).take(2);
   2
 ]
 ```
+
+## 杂项
+
+### Canal.pairsOfMap(map): Array<[Key, Value]>
+
+> 将一个映射对象转换为由一系列Pair构成的数组。
+
+`map: Object<Key,Value>`，映射对象。
+
+```js
+Canal.pairsOfMap({
+  "A": 0,
+  "B": 1
+});
+```
+```js
+[
+  ["A", 0],
+  ["B", 1]
+]
+```
+
+### Canal.mapOfPairs(pairs): Object<Key, Value>
+
+> 将一个Pair数组转换为映射对象。
+
+`pairs: Array<[Key, Value]>`，一个元素为Pair的数组。
+
+```js
+Canal.pairsOfMap([
+  ["A", 0],
+  ["B", 1]
+]);
+```
+```js
+{
+  "A": 0,
+  "B": 1
+}
+```
