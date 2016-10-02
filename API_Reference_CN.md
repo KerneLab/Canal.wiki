@@ -71,7 +71,7 @@ Javascript中的基础数据类型都满足不变性，但一些高级数据结�
 
 > 使用一个数组作为数据源构造一个Canal实例。
 
-`source: Array<Value>`，数组型数据源。
+`source: Array<Value>`，Array型数据源。
 
 ```js
 var a = Canal.of([ 1, 2, 3 ]);
@@ -97,7 +97,7 @@ a.collect();
 var a = Canal.of(function(i) {
   return i + 1;
 });
-a.take(3);
+a.take(3); // 获取前3个
 ```
 ```js
 [
@@ -111,7 +111,7 @@ a.take(3);
 
 > 将一个对象中的K/V转换为一系列Pair，作为数据源构造一个Canal实例。
 
-`source: Object<Key, Value>`，数据源。
+`source: Object<Key, Value>`，Map型数据源。
 
 ```js
 var a = Canal.of(
