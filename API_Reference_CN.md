@@ -63,7 +63,7 @@ Javascript中的基础数据类型都满足不变性，但一些高级数据结�
 通常意义上讲，Javascript是一门弱类型语言，本文也不会就Javascript的具体类型作过多的讨论；<br />
 但在一些场合下，数据的含义是非常值得进行标注的，本文借用泛型标记`<T>`来标注数据的含义，例如：
 
-> 一个Canal实例当前的承载的数据类型是`[String, Integer]`，则标注为`Canal<[String, Integer]>`
+> 一个Canal实例当前承载的数据类型是`[String, Integer]`，则标注为`Canal<[String, Integer]>`
 
 ## 常用方法
 
