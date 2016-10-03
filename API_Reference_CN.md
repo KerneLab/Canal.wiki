@@ -478,6 +478,25 @@ Canal.of([3, 4, 2, 1]).sortWith().collect();
 ]
 ```
 
+### zip(canal)
+
+> 与另一个Canal实例做拉链操作，即形成一个新的Canal<[Key,Value]>实例，其中Key为本Canal的元素，Value为彼Canal对应位置的元素。
+
+`canal: Canal<Value>`，待执行拉链操作的Canal实例。
+
+```js
+Canal.of([ 1, 2, 3 ])
+.zip(Canal.of([ "A", "B", "C" ]))
+.collect();
+```
+```js
+[
+  [1, "A"],
+  [2, "B"],
+  [3, "C"]
+]
+```
+
 ## 终结操作
 
 ### collect(): Array
