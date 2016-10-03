@@ -529,7 +529,12 @@ Canal.of([1, 2, 3]).count();
 
 > 收集各值与其个数的对应关系到一个映射对象中，并返回该对象。
 
-`vop: (data) -> Value`，数据的Value识别算子，默认为`Vop`。
+`vop: (data) -> Value`，数据的Value识别算子，默认为：
+```js
+function(d) {
+  return d;
+}
+```
 
 ```js
 Canal.of([1, 1, 2]).countByValue();
