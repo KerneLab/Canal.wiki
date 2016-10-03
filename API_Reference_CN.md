@@ -236,9 +236,9 @@ This is b
 This is c
 ```
 
-### groupByKey([kop[,vop]])
+### groupBy([kop[,vop]])
 
-> 将数据根据Key进行分组，具有相同Key的数据将归集到同一个数组中。
+> 将数据根据Key进行分组，具有相同Key的数据将归集到同一个数组中，结果形如[Key, Array<Value>]。
 
 `kop: (data) -> Key`，Key的识别算子，默认为`Kop`；<br />
 `vop: (data) -> Value`，Value的识别算子，默认为`Vop`。
@@ -248,7 +248,7 @@ Canal.of([
   [0, 1],
   [1, 2],
   [0, 3]
-]).groupByKey().collect();
+]).groupBy().collect();
 ```
 ```js
 [
@@ -373,7 +373,7 @@ Canal.of([
 
 ### mapValues(mapper[,kop[,vop]])
 
-> 将Pair的值进行映射，通常用于处理`groupByKey()`后的数据。
+> 将Pair的值进行映射，通常用于处理`groupBy()`后的数据。
 
 `mapper: (data) -> Value`，将Pair的值转换为Value。
 * `data`，Pair中的Value。
@@ -386,7 +386,7 @@ Canal.of([
   [0, 1],
   [1, 2],
   [0, 3]
-]).groupByKey()
+]).groupBy()
 .mapValues(function(arr){
   var sum = 0;
   for(i in arr) {
