@@ -238,7 +238,7 @@ This is c
 
 ### groupBy([kop[,vop]])
 
-> 将数据根据Key进行分组，具有相同Key的数据将归集到同一个数组中，结果形如[Key, Array<Value>]。
+> 将数据根据Key进行分组，具有相同Key的数据将归集到同一个数组中，结果形如[Key, Array\<Value\>]。
 
 `kop: (data) -> Key`，Key的识别算子，默认为`Kop`；<br />
 `vop: (data) -> Value`，Value的识别算子，默认为`Vop`。
@@ -288,7 +288,7 @@ Canal.of([
 
 ### leftJoin(right[,keyL[,keyR[,valL[,valR]]]])
 
-> 与另一个Canal实例做相等左外连接，join的结果形如`[Key, [ValueL, Option<ValueR>]]`。
+> 与另一个Canal实例做相等左外连接，join的结果形如`[Key, [ValueL, Option\<ValueR\>]]`。
 
 `right: Canal`，另一个Canal实例，右侧数据；<br />
 `keyL: (data) -> Key`，左侧数据（本Canal）的Key识别算子，默认为`Kop`；<br />
@@ -419,7 +419,7 @@ Canal.of([1, 2, 3]).reverse().collect();
 
 ### rightJoin(right[,keyL[,keyR[,valL[,valR]]]])
 
-> 与另一个Canal实例做相等右外连接，join的结果形如`[Key, [Option<ValueL>, ValueR]]`。
+> 与另一个Canal实例做相等右外连接，join的结果形如`[Key, [Option\<ValueL\>, ValueR]]`。
 
 `right: Canal`，另一个Canal实例，右侧数据；<br />
 `keyL: (data) -> Key`，左侧数据（本Canal）的Key识别算子，默认为`Kop`；<br />
