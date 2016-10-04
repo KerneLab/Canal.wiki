@@ -134,9 +134,9 @@ Canal定义了一组中间转换操作，这些操作只会返回一个新的Can
 
 ### cartesian(canal)
 
-> 与另一个Canal实例做笛卡尔积。
+> 与另一个Canal实例做笛卡尔积，结果为本Canal与另一个Canal的元素构成的Pair，形如`[ValueL, ValueR]`。
 
-`canal: Canal<Value>`，待做笛卡尔积的Canal实例。
+`canal: Canal<ValueR>`，待做笛卡尔积的Canal实例。
 
 ```js
 Canal.of([1, 2, 3])
