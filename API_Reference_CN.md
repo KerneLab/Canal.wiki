@@ -161,11 +161,11 @@ Canal.of([1, 2, 3])
 
 > 去除数据中的重复项。
 
-`eq: (a,b) -> Number`，判等算子，当且仅当a与b相同时返回0；<br />
+`eq: (a,b) -> Number`，判等算子，当且仅当`a`与`b`相同时返回`true`，否则返回`false`；<br />
 > 默认判等算子为
 > ```js
 > function(a, b) {
->   return a === b ? 0 : 1;
+>   return a === b;
 > }
 > ```
 
