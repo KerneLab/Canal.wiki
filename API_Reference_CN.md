@@ -528,6 +528,30 @@ Canal.of([3, 4, 2, 1]).sortWith().collect();
 ]
 ```
 
+### subtract(other[,eq])
+
+> 与另一个Canal实例取差集，将属于本Canal但不属于另一个Canal的数据传输至下游。
+
+`other: Canal`，另一个Canal实例；<br />
+`eq: (a,b) -> Boolean`，判等算子，当且仅当`a`与`b`相同时返回`true`，否则返回`false`。
+> 默认判等算子为
+> ```js
+> function(a, b) {
+>   return a === b;
+> }
+> ```
+
+```js
+Canal.of([1, 2, 3])
+.subtract(Canal.of([1, 2]))
+.collect();
+```
+```js
+[
+  3
+]
+```
+
 ### zip(canal)
 
 > 与另一个Canal实例做拉链操作，即形成一个新的Canal<[Key,Value]>实例，其中Key为本Canal的元素，Value为彼Canal对应位置的元素。
