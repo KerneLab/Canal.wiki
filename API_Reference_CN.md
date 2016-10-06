@@ -161,7 +161,7 @@ Canal.of([1, 2, 3])
 
 > 去除数据中的重复项。
 
-`eq: (a,b) -> Number`，判等算子，当且仅当`a`与`b`相同时返回`true`，否则返回`false`；<br />
+`eq: (a,b) -> Boolean`，判等算子，当且仅当`a`与`b`相同时返回`true`，否则返回`false`；<br />
 > 默认判等算子为
 > ```js
 > function(a, b) {
@@ -279,6 +279,31 @@ Canal.of([
 [
   ["0", [1, 3]],
   ["1", [2]]
+]
+```
+
+### intersection(other[,eq])
+
+> 与另一个Canal实例取交集，将既属于本Canal又属于另一个Canal的数据传输至下游。
+
+`other: Canal`，另一个Canal实例；<br />
+`eq: (a,b) -> Boolean`，判等算子，当且仅当`a`与`b`相同时返回`true`，否则返回`false`。
+> 默认判等算子为
+> ```js
+> function(a, b) {
+>   return a === b;
+> }
+> ```
+
+```js
+Canal.of([1, 2, 3])
+.intersection(Canal.of([1, 2]))
+.collect();
+```
+```js
+[
+  1,
+  2
 ]
 ```
 
