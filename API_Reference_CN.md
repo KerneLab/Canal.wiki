@@ -554,7 +554,7 @@ Canal.of([1, 2, 3])
 
 ### union(other)
 
-> 与另一个Canal实例做并集取并集，将双方的数据都传输至下游。
+> 与另一个Canal实例取并集，将双方的数据都传输至下游。
 
 `other: Canal`，另一个Canal实例。
 
