@@ -552,6 +552,27 @@ Canal.of([1, 2, 3])
 ]
 ```
 
+### union(other)
+
+> 与另一个Canal实例做并集取并集，将双方的数据都传输至下游。
+
+`other: Canal`，另一个Canal实例。
+
+```js
+Canal.of([1, 2, 3])
+.union(Canal.of([1, 2]))
+.collect();
+```
+```js
+[
+  1,
+  2,
+  3,
+  1,
+  2
+]
+```
+
 ### zip(canal)
 
 > 与另一个Canal实例做拉链操作，即形成一个新的Canal<[Key,Value]>实例，其中Key为本Canal的元素，Value为彼Canal对应位置的元素。
