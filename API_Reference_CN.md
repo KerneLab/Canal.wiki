@@ -184,7 +184,7 @@ Canal.of([ 1, 2, 2, 3 ]).distinct().collect();
 
 > 对数据进行筛选。
 
-`pred: (data,index) -> Boolean`，筛选算子，当且仅当`data`需要被保留时返回`true`，`index`是数据的序号（从0开始计）。
+`pred: (data[,index]) -> Boolean`，筛选算子，当且仅当`data`需要被保留时返回`true`，`index`是数据的序号（从0开始计）。
 
 ```js
 Canal.of([ 1, 2, 3 ])
