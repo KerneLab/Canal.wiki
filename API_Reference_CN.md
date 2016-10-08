@@ -184,7 +184,7 @@ Canal.of([ 1, 2, 2, 3 ]).distinct().collect();
 
 > 对数据进行筛选。
 
-`pred: (data) -> Boolean`，筛选算子，当且仅当`data`需要被保留时返回`true`。
+`pred: (data,index) -> Boolean`，筛选算子，当且仅当`data`需要被保留时返回`true`，`index`是数据的序号（从0开始计）。
 
 ```js
 Canal.of([ 1, 2, 3 ])
@@ -196,22 +196,6 @@ Canal.of([ 1, 2, 3 ])
 [
   2,
   3
-]
-```
-
-### first([num])
-
-> 保留前`num`个数据。
-
-`num: Integer`，需要保留的数据个数，默认为1。
-
-```js
-Canal.of([ 1, 2, 3 ]).first(2).collect();
-```
-```js
-[
-  1,
-  2
 ]
 ```
 
@@ -552,6 +536,22 @@ Canal.of([1, 2, 3])
 ]
 ```
 
+### top([num])
+
+> 保留前`num`个数据。
+
+`num: Integer`，需要保留的数据个数，默认为1。
+
+```js
+Canal.of([ 1, 2, 3 ]).top(2).collect();
+```
+```js
+[
+  1,
+  2
+]
+```
+
 ### union(other)
 
 > 与另一个Canal实例取并集，将双方的数据都传输至下游。
@@ -639,6 +639,17 @@ Canal.of([1, 1, 2]).countByValue();
   "1": 2,
   "2": 1
 }
+```
+
+### first(): Option\<Value\>
+
+> 获取首个数据，如果存在则返回`Some<Value>`，否则返回`None`。
+
+```js
+Canal.of([1, 2, 3]).first().get();
+```
+```js
+1
 ```
 
 ### reduce(zero, reducer): R
