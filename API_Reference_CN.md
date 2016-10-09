@@ -418,9 +418,9 @@ Canal.of([
 
 ```js
 Canal.of([
-  [0, 1],
-  [1, 2],
-  [0, 3]
+  ["a", 1],
+  ["a", 2],
+  ["b", 3]
 ]).groupBy()
 .mapValues(function(arr){
   var sum = 0;
@@ -432,10 +432,11 @@ Canal.of([
 ```
 ```js
 [
-  ["0", 4],
-  ["1", 2]
+  ["a", 3],
+  ["b", 3]
 ]
 ```
+> 注：本例的运算过程可使用`reduceByKey`进行简化。
 
 ### reduceByKey(zero, reducer)
 
