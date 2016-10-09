@@ -409,8 +409,9 @@ Canal.of([
 
 > 将Pair的值进行映射，通常用于处理`groupBy()`后的数据。
 
-`mapper: (data) -> Value`，将Pair的值转换为Value。
-* `data`，Pair中的Value。
+`mapper: (data[,key]) -> Value`，将Pair的值转换为Value。
+* `data`，Pair中的Value；
+* `key`，Pair中的Key。
 
 `kop`，对上游数据的Key识别算子，默认为`Kop`；<br />
 `vop`，对上游数据的Value识别算子，默认为`Vop`。
@@ -433,6 +434,35 @@ Canal.of([
 [
   ["0", 4],
   ["1", 2]
+]
+```
+
+### reduceByKey(zero, reducer)
+
+> 对拥有相同Key的数据进行归约。<br />
+> 注：本操作为中间转换。
+
+`zero: ([key]) -> R`，使用该组数据的`key`为该组数据构造一个归约初始值；
+`reducer: (last,data) -> R`，归约算子。
+* `last: R`，上一次归约的结果，初次归约取值为`zero`所构造的初始值；
+* `data: Value`，本次归约所需要处理的数据；
+* `R`，归约返回的数据。
+
+```js
+Canal.of([
+  ["a", 1],
+  ["a", 2],
+  ["b", 3]
+]).reduceByKey(function() {
+  return 0;
+}, function(a, b) {
+  return a + b;
+}).collect();
+```
+```js
+[
+  ["a", 3],
+  ["b", 3]
 ]
 ```
 
@@ -658,7 +688,7 @@ Canal.of([1, 2, 3]).first().get();
 
 `zero: R`，归约的初始值；<br />
 `reducer: (last, data) -> R`，归约算子。
-* `last: R`，上一次归约的结果，初次归约取值为init；
+* `last: R`，上一次归约的结果，初次归约取值为`zero`；
 * `data: Value`，本次归约所需要处理的数据；
 * `R`，归约返回的数据。
 
