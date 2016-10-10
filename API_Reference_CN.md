@@ -132,11 +132,11 @@ a.collect();
 
 Canal定义了一组中间转换操作，这些操作只会返回一个新的Canal实例，以便衔接后续的操作，而不会即时对操作进行计算，亦即所谓的惰性计算；由于真正的计算需要调用终结计算操作，下文均以`collect()`作为终结操作来说明数据转换的结果。
 
-### cartesian(canal)
+### cartesian(that)
 
 > 与另一个Canal实例做笛卡尔积，结果为本Canal与另一个Canal的元素构成的Pair，形如`[ValueL, ValueR]`。
 
-`canal: Canal<ValueR>`，待做笛卡尔积的Canal实例。
+`that: Canal<ValueR>`，待做笛卡尔积的Canal实例。
 
 ```js
 Canal.of([1, 2, 3])
@@ -266,11 +266,11 @@ Canal.of([
 ]
 ```
 
-### intersection(other[,eq])
+### intersection(that[,eq])
 
 > 与另一个Canal实例取交集，将既属于本Canal又属于另一个Canal的数据传输至下游。
 
-`other: Canal`，另一个Canal实例；<br />
+`that: Canal`，另一个Canal实例；<br />
 `eq: (a,b) -> Boolean`，判等算子，当且仅当`a`与`b`相同时返回`true`，否则返回`false`。
 > 默认判等算子为
 > ```js
@@ -291,11 +291,11 @@ Canal.of([1, 2, 3])
 ]
 ```
 
-### join(right[,keyL[,keyR[,valL[,valR]]]])
+### join(that[,keyL[,keyR[,valL[,valR]]]])
 
 > 与另一个Canal实例做相等内连接，join的结果形如`[Key, [ValueL, ValueR]]`。
 
-`right: Canal`，另一个Canal实例，右侧数据；<br />
+`that: Canal`，另一个Canal实例，右侧数据；<br />
 `keyL: (data) -> Key`，左侧数据（本Canal）的Key识别算子，默认为`Kop`；<br />
 `keyR: (data) -> Key`，右侧数据（彼Canal）的Key识别算子，默认为`Kop`；<br />
 `valL: (data) -> Value`，左侧数据（本Canal）的Value识别算子，默认为`Vop`；<br />
@@ -320,11 +320,11 @@ Canal.of([
 ]
 ```
 
-### leftJoin(right[,keyL[,keyR[,valL[,valR]]]])
+### leftJoin(that[,keyL[,keyR[,valL[,valR]]]])
 
 > 与另一个Canal实例做相等左外连接，join的结果形如`[Key, [ValueL, Option<ValueR>]]`。
 
-`right: Canal`，另一个Canal实例，右侧数据；<br />
+`that: Canal`，另一个Canal实例，右侧数据；<br />
 `keyL: (data) -> Key`，左侧数据（本Canal）的Key识别算子，默认为`Kop`；<br />
 `keyR: (data) -> Key`，右侧数据（彼Canal）的Key识别算子，默认为`Kop`；<br />
 `valL: (data) -> Value`，左侧数据（本Canal）的Value识别算子，默认为`Vop`；<br />
@@ -453,11 +453,11 @@ Canal.of([1, 2, 3]).reverse().collect();
 ]
 ```
 
-### rightJoin(right[,keyL[,keyR[,valL[,valR]]]])
+### rightJoin(that[,keyL[,keyR[,valL[,valR]]]])
 
 > 与另一个Canal实例做相等右外连接，join的结果形如`[Key, [Option<ValueL>, ValueR]]`。
 
-`right: Canal`，另一个Canal实例，右侧数据；<br />
+`that: Canal`，另一个Canal实例，右侧数据；<br />
 `keyL: (data) -> Key`，左侧数据（本Canal）的Key识别算子，默认为`Kop`；<br />
 `keyR: (data) -> Key`，右侧数据（彼Canal）的Key识别算子，默认为`Kop`；<br />
 `valL: (data) -> Value`，左侧数据（本Canal）的Value识别算子，默认为`Vop`；<br />
@@ -514,11 +514,11 @@ Canal.of([3, 4, 2, 1]).sortWith().collect();
 ]
 ```
 
-### subtract(other[,eq])
+### subtract(that[,eq])
 
 > 与另一个Canal实例取差集，将属于本Canal但不属于另一个Canal的数据传输至下游。
 
-`other: Canal`，另一个Canal实例；<br />
+`that: Canal`，另一个Canal实例；<br />
 `eq: (a,b) -> Boolean`，判等算子，当且仅当`a`与`b`相同时返回`true`，否则返回`false`。
 > 默认判等算子为
 > ```js
@@ -554,11 +554,11 @@ Canal.of([ 1, 2, 3 ]).top(2).collect();
 ]
 ```
 
-### union(other)
+### union(that)
 
 > 与另一个Canal实例取并集，将双方的数据都传输至下游。
 
-`other: Canal`，另一个Canal实例。
+`that: Canal`，另一个Canal实例。
 
 ```js
 Canal.of([1, 2, 3])
@@ -575,11 +575,11 @@ Canal.of([1, 2, 3])
 ]
 ```
 
-### zip(canal)
+### zip(that)
 
 > 与另一个Canal实例做拉链操作，即形成一个新的Canal<[Key,Value]>实例，其中Key为本Canal的元素，Value为彼Canal对应位置的元素。
 
-`canal: Canal<Value>`，待执行拉链操作的Canal实例。
+`that: Canal<Value>`，待执行拉链操作的Canal实例。
 
 ```js
 Canal.of([ 1, 2, 3 ])
@@ -727,7 +727,7 @@ Canal.of([1, 2, 3]).take(2);
 
 ### collectAsMap(): Object\<Key, Value\>
 
-> 将数据收集为一个`Map`对象。
+> 将数据收集为一个`Map`对象。<br />
 > 注：本方法返回的结果中只会保留唯一的Key，即便上游Pair数据的Key存在重复。
 
 ```js
