@@ -128,7 +128,7 @@ a.collect();
 ]
 ```
 
-## 中间转换
+## 通用中间转换
 
 Canal定义了一组中间转换操作，这些操作只会返回一个新的Canal实例，以便衔接后续的操作，而不会即时对操作进行计算，亦即所谓的惰性计算；由于真正的计算需要调用终结计算操作，下文均以`collect()`作为终结操作来说明数据转换的结果。
 
@@ -438,35 +438,6 @@ Canal.of([
 ```
 > 注：本例的运算过程可使用`reduceByKey`进行简化。
 
-### reduceByKey(zero, reducer)
-
-> 对拥有相同Key的数据进行归约。<br />
-> 注：本操作为中间转换。
-
-`zero: ([key]) -> R`，使用该组数据的`key`为该组数据构造一个归约初始值；<br />
-`reducer: (last,data) -> R`，归约算子。
-* `last: R`，上一次归约的结果，初次归约取值为`zero`所构造的初始值；
-* `data: Value`，本次归约所需要处理的数据；
-* `R`，归约返回的数据。
-
-```js
-Canal.of([
-  ["a", 1],
-  ["a", 2],
-  ["b", 3]
-]).reduceByKey(function() {
-  return 0;
-}, function(a, b) {
-  return a + b;
-}).collect();
-```
-```js
-[
-  ["a", 3],
-  ["b", 3]
-]
-```
-
 ### reverse()
 
 > 将上游数据的顺序反转后传输给下游。
@@ -623,7 +594,40 @@ Canal.of([ 1, 2, 3 ])
 ]
 ```
 
-## 终结操作
+## Pair中间操作
+
+除了通用的中间操作，Canal还定义了Pair中间操作，这部分操作假设上游提供的数据为Pair。
+
+### reduceByKey(zero, reducer)
+
+> 对拥有相同Key的数据进行归约。<br />
+> 注：本操作为中间转换。
+
+`zero: ([key]) -> R`，使用该组数据的`key`为该组数据构造一个归约初始值；<br />
+`reducer: (last,data) -> R`，归约算子。
+* `last: R`，上一次归约的结果，初次归约取值为`zero`所构造的初始值；
+* `data: Value`，本次归约所需要处理的数据；
+* `R`，归约返回的数据。
+
+```js
+Canal.of([
+  ["a", 1],
+  ["a", 2],
+  ["b", 3]
+]).reduceByKey(function() {
+  return 0;
+}, function(a, b) {
+  return a + b;
+}).collect();
+```
+```js
+[
+  ["a", 3],
+  ["b", 3]
+]
+```
+
+## 通用终结操作
 
 ### collect(): Array\<Value\>
 
@@ -717,6 +721,46 @@ Canal.of([1, 2, 3]).take(2);
   1,
   2
 ]
+```
+
+## Pair终结操作
+
+### collectAsMap(): Object\<Key, Value\>
+
+> 将数据收集为一个`Map`对象。
+> 注：本方法返回的结果中只会保留唯一的Key，即便上游Pair数据的Key存在重复。
+
+```js
+Canal.of([
+  ["a", 1],
+  ["b", 2],
+  ["c", 3]
+]).collectAsMap();
+```
+```js
+{
+  "a": 1,
+  "b": 2,
+  "c": 3
+}
+```
+
+### countByKey(): Object\<Key,Integer\>
+
+> 统计数据中各个Key的个数。
+
+```js
+Canal.of([
+  ["a", 1],
+  ["a", 2],
+  ["b", 3]
+]).countByKey();
+```
+```js
+{
+  "a": 2,
+  "b": 1
+}
 ```
 
 ## 杂项
