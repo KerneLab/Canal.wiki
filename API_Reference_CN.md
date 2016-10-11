@@ -448,6 +448,31 @@ Canal.of([ 1, 2, 3 ])
 
 除了通用的中间操作，Canal还定义了Pair中间操作，这部分操作假设上游提供的数据为Pair。
 
+### cogroup(that,...)
+
+> 将一组数据中拥有相同Key的数据的Value归集到一起，结果形如`[Key, [Array<Value1>,Array<Value2>,...]]`。
+
+`that: Canal<Pair>`，待归集的数据。
+
+```js
+Canal.of([
+  ["a", 1],
+  ["b", 2],
+  ["b", 3],
+  ["c", 4]
+]).cogroup(Canal.of([
+  ["b", 1],
+  ["c", 2]
+])).collect();
+```
+```js
+[
+  ["a", [ [1],   []  ]],
+  ["b", [ [2,3], [1] ]],
+  ["c", [ [4],   [2] ]]
+]
+```
+
 ### fullJoin(that[,keyL[,keyR[,valL[,valR]]]])
 
 > 与另一个Canal实例做相等全外连接，join的结果形如`[Key, [Option<ValueL>, Option<ValueR>]]`。
