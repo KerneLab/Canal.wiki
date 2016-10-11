@@ -800,9 +800,11 @@ Canal.of([
 }
 ```
 
-### countByKey(): Object\<Key,Integer\>
+### countByKey([kop]): Object\<Key,Integer\>
 
 > 统计数据中各个Key的个数。
+
+`kop: (data) -> Key`，Key识别算子，默认为`Kop`。
 
 ```js
 Canal.of([
