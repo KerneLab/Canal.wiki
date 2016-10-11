@@ -777,10 +777,13 @@ Canal.of([1, 2, 3]).take(2);
 
 ## Pair终结操作
 
-### collectAsMap(): Object\<Key, Value\>
+### collectAsMap([kop[,vop]]): Object\<Key, Value\>
 
 > 将数据收集为一个`Map`对象。<br />
 > 注：本方法返回的结果中只会保留唯一的Key，即便上游Pair数据的Key存在重复。
+
+`kop: (data) -> Key`，Key识别算子，默认为`Kop`；<br />
+`vop: (data) -> Value`，Value识别算子，默认为`Vop`。
 
 ```js
 Canal.of([
