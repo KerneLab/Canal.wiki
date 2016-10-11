@@ -291,65 +291,6 @@ Canal.of([1, 2, 3])
 ]
 ```
 
-### join(that[,keyL[,keyR[,valL[,valR]]]])
-
-> 与另一个Canal实例做相等内连接，join的结果形如`[Key, [ValueL, ValueR]]`。
-
-`that: Canal`，另一个Canal实例，右侧数据；<br />
-`keyL: (data) -> Key`，左侧数据（本Canal）的Key识别算子，默认为`Kop`；<br />
-`keyR: (data) -> Key`，右侧数据（彼Canal）的Key识别算子，默认为`Kop`；<br />
-`valL: (data) -> Value`，左侧数据（本Canal）的Value识别算子，默认为`Vop`；<br />
-`valR: (data) -> Value`，右侧数据（彼Canal）的Value识别算子，默认为`Vop`。
-
-```js
-Canal.of([
-  [0, 1],
-  [1, 2],
-  [0, 3],
-  [2, 4]
-]).join(Canal.of([
-  [0, "a"],
-  [1, "b"]
-])).collect();
-```
-```js
-[
-  ["0", [1, "a"]],
-  ["0", [3, "a"]],
-  ["1", [2, "b"]]
-]
-```
-
-### leftJoin(that[,keyL[,keyR[,valL[,valR]]]])
-
-> 与另一个Canal实例做相等左外连接，join的结果形如`[Key, [ValueL, Option<ValueR>]]`。
-
-`that: Canal`，另一个Canal实例，右侧数据；<br />
-`keyL: (data) -> Key`，左侧数据（本Canal）的Key识别算子，默认为`Kop`；<br />
-`keyR: (data) -> Key`，右侧数据（彼Canal）的Key识别算子，默认为`Kop`；<br />
-`valL: (data) -> Value`，左侧数据（本Canal）的Value识别算子，默认为`Vop`；<br />
-`valR: (data) -> Value`，右侧数据（彼Canal）的Value识别算子，默认为`Vop`。
-
-```js
-Canal.of([
-  [0, 1],
-  [1, 2],
-  [0, 3],
-  [2, 4]
-]).leftJoin(Canal.of([
-  [0, "a"],
-  [1, "b"]
-])).collect();
-```
-```js
-[
-  ["0", [1, Some("a")]],
-  ["0", [3, Some("a")]],
-  ["1", [2, Some("b")]],
-  ["2", [4, None]]
-]
-```
-
 ### map(mapper)
 
 > 对数据进行映射转换。
@@ -373,71 +314,6 @@ Canal.of([ 1, 2, 3 ])
 ]
 ```
 
-### mapJoint(mapper)
-
-> 对join结果进行映射转换。
-
-`mapper: (valL[,valR[,key]]) -> Value`，joint映射算子。
-* `valL`，左侧join值；
-* `valR`，右侧join值；
-* `key`，join的Key；
-* `Value`，映射后的数据。
-
-```js
-Canal.of([
-  [0, 1],
-  [1, 2],
-  [0, 3],
-  [2, 4]
-]).leftJoin(Canal.of([
-  [0, "a"],
-  [1, "b"]
-])).mapJoint(function(left, right) {
-   return left + ":" + right.or("_"); // 如果右侧未关联到值，则补为"_"。
-}).collect();
-```
-```js
-[
-  "1:a",
-  "3:a",
-  "2:b",
-  "4:_"
-]
-```
-
-### mapValues(mapper[,kop[,vop]])
-
-> 将Pair的值进行映射，通常用于处理`groupBy()`后的数据。
-
-`mapper: (data[,key]) -> Value`，将Pair的值转换为Value。
-* `data`，Pair中的Value；
-* `key`，Pair中的Key。
-
-`kop`，对上游数据的Key识别算子，默认为`Kop`；<br />
-`vop`，对上游数据的Value识别算子，默认为`Vop`。
-
-```js
-Canal.of([
-  ["a", 1],
-  ["a", 2],
-  ["b", 3]
-]).groupBy()
-.mapValues(function(arr){
-  var sum = 0;
-  for(i in arr) {
-    sum += arr[i];
-  }
-  return sum; // 对组内数据进行求和
-}).collect();
-```
-```js
-[
-  ["a", 3],
-  ["b", 3]
-]
-```
-> 注：本例的运算过程可使用`reduceByKey`进行简化。
-
 ### reverse()
 
 > 将上游数据的顺序反转后传输给下游。
@@ -450,32 +326,6 @@ Canal.of([1, 2, 3]).reverse().collect();
   3,
   2,
   1
-]
-```
-
-### rightJoin(that[,keyL[,keyR[,valL[,valR]]]])
-
-> 与另一个Canal实例做相等右外连接，join的结果形如`[Key, [Option<ValueL>, ValueR]]`。
-
-`that: Canal`，另一个Canal实例，右侧数据；<br />
-`keyL: (data) -> Key`，左侧数据（本Canal）的Key识别算子，默认为`Kop`；<br />
-`keyR: (data) -> Key`，右侧数据（彼Canal）的Key识别算子，默认为`Kop`；<br />
-`valL: (data) -> Value`，左侧数据（本Canal）的Value识别算子，默认为`Vop`；<br />
-`valR: (data) -> Value`，右侧数据（彼Canal）的Value识别算子，默认为`Vop`。
-
-```js
-Canal.of([
-  [0, 1],
-  [2, 2]
-]).rightJoin(Canal.of([
-  [0, "a"],
-  [1, "b"]
-])).collect();
-```
-```js
-[
-  ["0", [Some(1), "a"]],
-  ["1", [None, "b"]]
 ]
 ```
 
@@ -598,6 +448,130 @@ Canal.of([ 1, 2, 3 ])
 
 除了通用的中间操作，Canal还定义了Pair中间操作，这部分操作假设上游提供的数据为Pair。
 
+### join(that[,keyL[,keyR[,valL[,valR]]]])
+
+> 与另一个Canal实例做相等内连接，join的结果形如`[Key, [ValueL, ValueR]]`。
+
+`that: Canal`，另一个Canal实例，右侧数据；<br />
+`keyL: (data) -> Key`，左侧数据（本Canal）的Key识别算子，默认为`Kop`；<br />
+`keyR: (data) -> Key`，右侧数据（彼Canal）的Key识别算子，默认为`Kop`；<br />
+`valL: (data) -> Value`，左侧数据（本Canal）的Value识别算子，默认为`Vop`；<br />
+`valR: (data) -> Value`，右侧数据（彼Canal）的Value识别算子，默认为`Vop`。
+
+```js
+Canal.of([
+  [0, 1],
+  [1, 2],
+  [0, 3],
+  [2, 4]
+]).join(Canal.of([
+  [0, "a"],
+  [1, "b"]
+])).collect();
+```
+```js
+[
+  ["0", [1, "a"]],
+  ["0", [3, "a"]],
+  ["1", [2, "b"]]
+]
+```
+
+### leftJoin(that[,keyL[,keyR[,valL[,valR]]]])
+
+> 与另一个Canal实例做相等左外连接，join的结果形如`[Key, [ValueL, Option<ValueR>]]`。
+
+`that: Canal`，另一个Canal实例，右侧数据；<br />
+`keyL: (data) -> Key`，左侧数据（本Canal）的Key识别算子，默认为`Kop`；<br />
+`keyR: (data) -> Key`，右侧数据（彼Canal）的Key识别算子，默认为`Kop`；<br />
+`valL: (data) -> Value`，左侧数据（本Canal）的Value识别算子，默认为`Vop`；<br />
+`valR: (data) -> Value`，右侧数据（彼Canal）的Value识别算子，默认为`Vop`。
+
+```js
+Canal.of([
+  [0, 1],
+  [1, 2],
+  [0, 3],
+  [2, 4]
+]).leftJoin(Canal.of([
+  [0, "a"],
+  [1, "b"]
+])).collect();
+```
+```js
+[
+  ["0", [1, Some("a")]],
+  ["0", [3, Some("a")]],
+  ["1", [2, Some("b")]],
+  ["2", [4, None]]
+]
+```
+
+### mapJoint(mapper)
+
+> 对join结果进行映射转换。
+
+`mapper: (valL[,valR[,key]]) -> Value`，joint映射算子。
+* `valL`，左侧join值；
+* `valR`，右侧join值；
+* `key`，join的Key；
+* `Value`，映射后的数据。
+
+```js
+Canal.of([
+  [0, 1],
+  [1, 2],
+  [0, 3],
+  [2, 4]
+]).leftJoin(Canal.of([
+  [0, "a"],
+  [1, "b"]
+])).mapJoint(function(left, right) {
+   return left + ":" + right.or("_"); // 如果右侧未关联到值，则补为"_"。
+}).collect();
+```
+```js
+[
+  "1:a",
+  "3:a",
+  "2:b",
+  "4:_"
+]
+```
+
+### mapValues(mapper[,kop[,vop]])
+
+> 将Pair的值进行映射，通常用于处理`groupBy()`后的数据。
+
+`mapper: (data[,key]) -> Value`，将Pair的值转换为Value。
+* `data`，Pair中的Value；
+* `key`，Pair中的Key。
+
+`kop`，对上游数据的Key识别算子，默认为`Kop`；<br />
+`vop`，对上游数据的Value识别算子，默认为`Vop`。
+
+```js
+Canal.of([
+  ["a", 1],
+  ["a", 2],
+  ["b", 3]
+]).groupBy()
+.mapValues(function(arr){
+  var sum = 0;
+  for(i in arr) {
+    sum += arr[i];
+  }
+  return sum; // 对组内数据进行求和
+}).collect();
+```
+```js
+[
+  ["a", 3],
+  ["b", 3]
+]
+```
+> 注：本例的运算过程可使用`reduceByKey`进行简化。
+
 ### reduceByKey(zero, reducer)
 
 > 对拥有相同Key的数据进行归约。<br />
@@ -624,6 +598,32 @@ Canal.of([
 [
   ["a", 3],
   ["b", 3]
+]
+```
+
+### rightJoin(that[,keyL[,keyR[,valL[,valR]]]])
+
+> 与另一个Canal实例做相等右外连接，join的结果形如`[Key, [Option<ValueL>, ValueR]]`。
+
+`that: Canal`，另一个Canal实例，右侧数据；<br />
+`keyL: (data) -> Key`，左侧数据（本Canal）的Key识别算子，默认为`Kop`；<br />
+`keyR: (data) -> Key`，右侧数据（彼Canal）的Key识别算子，默认为`Kop`；<br />
+`valL: (data) -> Value`，左侧数据（本Canal）的Value识别算子，默认为`Vop`；<br />
+`valR: (data) -> Value`，右侧数据（彼Canal）的Value识别算子，默认为`Vop`。
+
+```js
+Canal.of([
+  [0, 1],
+  [2, 2]
+]).rightJoin(Canal.of([
+  [0, "a"],
+  [1, "b"]
+])).collect();
+```
+```js
+[
+  ["0", [Some(1), "a"]],
+  ["1", [None, "b"]]
 ]
 ```
 
