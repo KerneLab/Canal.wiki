@@ -448,6 +448,33 @@ Canal.of([ 1, 2, 3 ])
 
 除了通用的中间操作，Canal还定义了Pair中间操作，这部分操作假设上游提供的数据为Pair。
 
+### fullJoin(that[,keyL[,keyR[,valL[,valR]]]])
+
+> 与另一个Canal实例做相等全外连接，join的结果形如`[Key, [Option<ValueL>, Option<ValueR>]]`。
+
+`that: Canal`，另一个Canal实例，右侧数据；<br />
+`keyL: (data) -> Key`，左侧数据（本Canal）的Key识别算子，默认为`Kop`；<br />
+`keyR: (data) -> Key`，右侧数据（彼Canal）的Key识别算子，默认为`Kop`；<br />
+`valL: (data) -> Value`，左侧数据（本Canal）的Value识别算子，默认为`Vop`；<br />
+`valR: (data) -> Value`，右侧数据（彼Canal）的Value识别算子，默认为`Vop`。
+
+```js
+Canal.of([
+  [0, 1],
+  [1, 2]
+]).leftJoin(Canal.of([
+  [1, "a"],
+  [2, "b"]
+])).collect();
+```
+```js
+[
+  ["0", [Some(1), None]],
+  ["1", [Some(2), Some("a")]],
+  ["2", [None, Some("b")]],
+]
+```
+
 ### join(that[,keyL[,keyR[,valL[,valR]]]])
 
 > 与另一个Canal实例做相等内连接，join的结果形如`[Key, [ValueL, ValueR]]`。
