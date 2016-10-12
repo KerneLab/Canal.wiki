@@ -291,6 +291,26 @@ Canal.of([1, 2, 3])
 ]
 ```
 
+### keyBy(kop)
+
+> 将数据映射为Pair，使用Key识别算子生成Key，数据本身作为Value。
+
+`kop: (data[,index]) -> Key`，Key识别算子，从数据中提取Key。
+
+```js
+Canal.of([1, 2, 3])
+.keyBy(function(d){
+  return d % 2;
+}).collect();
+```
+```js
+[
+  ["1", 1],
+  ["0", 2],
+  ["1", 3]
+]
+```
+
 ### map(mapper)
 
 > 对数据进行映射转换。
