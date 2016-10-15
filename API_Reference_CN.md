@@ -22,18 +22,19 @@ Pair在Canal中特指长度为2的数组，其中第一个元素为Key，第二�
 ["a", 1] // Key为"a"、Value为1的一个Pair
 ```
 注：由于Javascript会将任何类型转换为String存储为Key，因此Canal仅支持将String类型作为Key；<br />
-对于非String型对象，可以考虑重写其`toString()`方法以返回预期的Key，或者自定义Key识别算子以返回String型的Key；<br />
-否则，强行将非String型对象作为Key，可能导致不符合预期的结果，例如默认情况下`{}.toString()`为`"[object Object]"`。<br />
-默认的Key识别算子记为`Kop`：
+对于非String型对象，可以考虑重写其`toString()`方法以返回预期的Key；<br />
+否则，强行将非String型对象作为Key，可能导致不符合预期的结果。<br />
+例如，默认情况下`{}.toString()`为`"[object Object]"`。<br />
+默认的Key识别算子记为`Kop`，它将数据视为一个长度为2的数组，并将首个元素作为Key：
 ```js
-Kop = function(pair) {
-  return pair[0];
+Kop = function(data) {
+  return data[0];  // 该返回值的toString()方法会被隐含调用以生成Key
 }
 ```
-默认的Value识别算子记为`Vop`：
+默认的Value识别算子记为`Vop`，它将数组的第二个元素视为Value：
 ```js
-Vop = function(pair) {
-  return pair[1];
+Vop = function(data) {
+  return data[1];
 }
 ```
 
