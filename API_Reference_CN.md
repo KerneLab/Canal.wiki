@@ -91,7 +91,7 @@ a.collect();
 
 > 使用一个函数作为无穷的数据源构造一个Canal实例。
 
-`source: ([index]) -> Value`，数据生成算子。
+`source: ([index]) -> Value`，数据生成算子；如果返回`Canal.eod()`，则表示迭代终止。
 
 * `index: Integer`，触发此生成计算的序号（从0开始计）。
 
