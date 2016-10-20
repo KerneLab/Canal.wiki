@@ -201,6 +201,22 @@ Canal.of([ 1, 2, 3 ])
 ]
 ```
 
+### first([num])
+
+> 保留前`num`个数据。
+
+`num: Integer`，需要保留的数据个数，默认为1。
+
+```js
+Canal.of([ 1, 2, 3 ]).first(2).collect();
+```
+```js
+[
+  1,
+  2
+]
+```
+
 ### flatMap(mapper)
 
 > 将单个数据映射为一个列表进入下游。
@@ -270,7 +286,8 @@ Canal.of([
 
 ### intersection(that[,eq])
 
-> 与另一个Canal实例取交集，将既属于本Canal又属于另一个Canal的数据传输至下游。
+> 与另一个Canal实例取交集，将既属于本Canal又属于另一个Canal的数据传输至下游。<br />
+> 注：交集结果中不会有重复元素。
 
 `that: Canal`，另一个Canal实例；<br />
 `eq: (a,b) -> Boolean`，判等算子，当且仅当`a`与`b`相同时返回`true`，否则返回`false`。
@@ -388,7 +405,8 @@ Canal.of([3, 4, 2, 1]).sortWith().collect();
 
 ### subtract(that[,eq])
 
-> 与另一个Canal实例取差集，将属于本Canal但不属于另一个Canal的数据传输至下游。
+> 与另一个Canal实例取差集，将属于本Canal但不属于另一个Canal的数据传输至下游。<br />
+> 注：差集结果中可能存在重复元素，当且仅当本Canal中的数据存在重复且不属于另一个Canal。
 
 `that: Canal`，另一个Canal实例；<br />
 `eq: (a,b) -> Boolean`，判等算子，当且仅当`a`与`b`相同时返回`true`，否则返回`false`。
@@ -407,22 +425,6 @@ Canal.of([1, 2, 3])
 ```js
 [
   3
-]
-```
-
-### top([num])
-
-> 保留前`num`个数据。
-
-`num: Integer`，需要保留的数据个数，默认为1。
-
-```js
-Canal.of([ 1, 2, 3 ]).top(2).collect();
-```
-```js
-[
-  1,
-  2
 ]
 ```
 
@@ -750,12 +752,12 @@ Canal.of([1, 1, 2]).countByValue();
 }
 ```
 
-### first(): Option\<Value\>
+### head(): Option\<Value\>
 
 > 获取首个数据，如果存在则返回`Some<Value>`，否则返回`None`。
 
 ```js
-Canal.of([1, 2, 3]).first().get();
+Canal.of([1, 2, 3]).head().get();
 ```
 ```js
 1
