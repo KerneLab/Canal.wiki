@@ -646,25 +646,25 @@ Canal.of([
   ["b", 3]
 ]
 ```
-> 注：本例的运算过程可使用`reduceByKey`进行简化。
+> 注：本例的运算过程可使用`mergeByKey`进行简化。
 
-### reduceByKey(zero, reducer)
+### mergeByKey(zero, merger)
 
-> 对拥有相同Key的数据进行归约。<br />
+> 对拥有相同Key的数据进行合并。<br />
 > 注：本操作为中间转换。
 
 `zero: ([key]) -> R`，使用该组数据的`key`为该组数据构造一个归约初始值；<br />
-`reducer: (last,data) -> R`，归约算子。
-* `last: R`，上一次归约的结果，初次归约取值为`zero`所构造的初始值；
-* `data: Value`，本次归约所需要处理的数据；
-* `R`，归约返回的数据。
+`merger: (last,data) -> R`，合并算子。
+* `last: R`，上一次合并的结果，初次合并取值为`zero`所构造的初始值；
+* `data: Value`，本次合并所需要处理的数据；
+* `R`，合并返回的数据。
 
 ```js
 Canal.of([
   ["a", 1],
   ["a", 2],
   ["b", 3]
-]).reduceByKey(function() {
+]).mergeByKey(function() {
   return 0;
 }, function(a, b) {
   return a + b;
@@ -763,19 +763,19 @@ Canal.of([1, 2, 3]).head().get();
 1
 ```
 
-### reduce(zero, reducer): R
+### merge(zero, merger): R
 
-> 对数据进行归约，并返回归约得到最终的值。
+> 对数据进行合并，并返回合并得到最终的值。
 
-`zero: R`，归约的初始值；<br />
-`reducer: (last, data) -> R`，归约算子。
-* `last: R`，上一次归约的结果，初次归约取值为`zero`；
-* `data: Value`，本次归约所需要处理的数据；
-* `R`，归约返回的数据。
+`zero: R`，合并的初始值；<br />
+`merger: (last, data) -> R`，合并算子。
+* `last: R`，上一次合并的结果，初次合并取值为`zero`；
+* `data: Value`，本次合并所需要处理的数据；
+* `R`，合并返回的数据。
 
 ```js
 Canal.of([1, 2, 3])
-.reduce(0, function(last, data) {
+.merge(0, function(last, data) {
   return last + data;
 });
 ```
