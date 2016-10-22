@@ -497,6 +497,35 @@ Canal.of([
 ]
 ```
 
+### foldByKey(zero, folder)
+
+> 对拥有相同Key的数据进行折叠。<br />
+> 注：本操作为中间转换。
+
+`zero: ([key]) -> R`，使用该组数据的`key`为该组数据构造一个折叠初始值；<br />
+`folder: (last,data) -> R`，折叠算子。
+* `last: R`，上一次折叠的结果，初次折叠取值为`zero`所构造的初始值；
+* `data: Value`，本次折叠所需要处理的数据；
+* `R`，折叠返回的数据。
+
+```js
+Canal.of([
+  ["a", 1],
+  ["a", 2],
+  ["b", 3]
+]).foldByKey(function() {
+  return 0;
+}, function(a, b) {
+  return a + b;
+}).collect();
+```
+```js
+[
+  ["a", 3],
+  ["b", 3]
+]
+```
+
 ### fullJoin(that[,keyL[,keyR[,valL[,valR]]]])
 
 > 与另一个Canal实例做相等全外连接，join的结果形如`[Key, [Option<ValueL>, Option<ValueR>]]`。
@@ -646,36 +675,7 @@ Canal.of([
   ["b", 3]
 ]
 ```
-> 注：本例的运算过程可使用`mergeByKey`进行简化。
-
-### mergeByKey(zero, merger)
-
-> 对拥有相同Key的数据进行合并。<br />
-> 注：本操作为中间转换。
-
-`zero: ([key]) -> R`，使用该组数据的`key`为该组数据构造一个归约初始值；<br />
-`merger: (last,data) -> R`，合并算子。
-* `last: R`，上一次合并的结果，初次合并取值为`zero`所构造的初始值；
-* `data: Value`，本次合并所需要处理的数据；
-* `R`，合并返回的数据。
-
-```js
-Canal.of([
-  ["a", 1],
-  ["a", 2],
-  ["b", 3]
-]).mergeByKey(function() {
-  return 0;
-}, function(a, b) {
-  return a + b;
-}).collect();
-```
-```js
-[
-  ["a", 3],
-  ["b", 3]
-]
-```
+> 注：本例的运算过程可使用`foldByKey`进行简化。
 
 ### rightJoin(that[,keyL[,keyR[,valL[,valR]]]])
 
@@ -752,6 +752,27 @@ Canal.of([1, 1, 2]).countByValue();
 }
 ```
 
+### fold(zero, folder): R
+
+> 对数据进行折叠，并返回合并得到最终的值。<br />
+> 注：折叠的目标数据类型可以与上游提供的数据类型不同。
+
+`zero: R`，折叠的初始值；<br />
+`folder: (last, data) -> R`，折叠算子。
+* `last: R`，上一次折叠的结果，初次折叠取值为`zero`；
+* `data: Value`，本次折叠所需要处理的数据；
+* `R`，折叠返回的数据。
+
+```js
+Canal.of([1, 2, 3])
+.fold(0, function(last, data) {
+  return last + data;
+});
+```
+```js
+6
+```
+
 ### head(): Option\<Value\>
 
 > 获取首个数据，如果存在则返回`Some<Value>`，否则返回`None`。
@@ -761,26 +782,6 @@ Canal.of([1, 2, 3]).head().get();
 ```
 ```js
 1
-```
-
-### merge(zero, merger): R
-
-> 对数据进行合并，并返回合并得到最终的值。
-
-`zero: R`，合并的初始值；<br />
-`merger: (last, data) -> R`，合并算子。
-* `last: R`，上一次合并的结果，初次合并取值为`zero`；
-* `data: Value`，本次合并所需要处理的数据；
-* `R`，合并返回的数据。
-
-```js
-Canal.of([1, 2, 3])
-.merge(0, function(last, data) {
-  return last + data;
-});
-```
-```js
-6
 ```
 
 ### take(num): Array\<Value\>
