@@ -754,14 +754,15 @@ Canal.of([1, 1, 2]).countByValue();
 
 ### fold(zero, folder): R
 
-> 对数据进行折叠，并返回折叠得到最终的值。<br />
-> 注：折叠的目标数据类型可以与上游提供的数据类型不同。
+> 对数据进行折叠，并返回折叠得到最终的值。
 
 `zero: R`，折叠的初始值；<br />
 `folder: (last, data) -> R`，折叠算子。
 * `last: R`，上一次折叠的结果，初次折叠取值为`zero`；
 * `data: Value`，本次折叠所需要处理的数据；
-* `R`，折叠返回的数据。
+* `R`，折叠返回的数据，如果不返回（或返回`undefined`），则默认取last作为返回值。
+
+注：`R`与`Value`的类型可以不同。
 
 ```js
 Canal.of([1, 2, 3])
@@ -782,6 +783,24 @@ Canal.of([1, 2, 3]).head().get();
 ```
 ```js
 1
+```
+
+### reduce(reducer): Option\<Value\>
+
+> 对数据进行归约，并返回归约结果，如果上游数据非空则返回`Some<Value>`，否则返回`None`。
+
+`reducer: (a, b) -> c`，归约算子，将`a`与`b`归约为`c`。
+
+注：`a`、`b`和`c`的类型必须一致，且归约过程满足交换律与结合律。
+
+```js
+Canal.of([1, 2, 3, 4])
+.reduce(function(a, b){
+  return a * b;
+}).get();
+```
+```js
+24
 ```
 
 ### take(num): Array\<Value\>
