@@ -497,7 +497,7 @@ Canal.of([
 ]
 ```
 
-### foldByKey(zero, folder)
+### foldByKey(zero, folder[, kop[, vop]])
 
 > 对拥有相同Key的数据进行折叠。<br />
 > 注：本操作为中间转换。
@@ -507,6 +507,9 @@ Canal.of([
 * `last: R`，上一次折叠的结果，初次折叠取值为`zero`所构造的初始值；
 * `data: Value`，本次折叠所需要处理的数据；
 * `R`，折叠返回的数据。
+
+`kop: (data) -> Key`，Key的识别算子，默认为`Kop`；<br />
+`vop: (data) -> Value`，Value的识别算子，默认为`Vop`。
 
 ```js
 Canal.of([
@@ -675,7 +678,32 @@ Canal.of([
   ["b", 3]
 ]
 ```
-> 注：本例的运算过程可使用`foldByKey`进行简化。
+> 注：本例的运算过程可使用`reduceByKey`进行简化。
+
+### reduceByKey(reducer[, kop[, vop]])
+
+> 对拥有相同Key的数据进行归约。<br />
+> 注：本操作为中间转换。
+
+`reducer: (a, b) -> c`，归约算子，将`a`与`b`归约为`c`；<br />
+`kop: (data) -> Key`，Key的识别算子，默认为`Kop`；<br />
+`vop: (data) -> Value`，Value的识别算子，默认为`Vop`。
+
+```js
+Canal.of([
+  ["a", 1],
+  ["a", 2],
+  ["b", 3]
+]).reduceByKey(function(a, b){
+  return a + b;
+}).collect();
+```
+```js
+[
+  ["a", 3],
+  ["b", 3]
+]
+```
 
 ### rightJoin(that[,keyL[,keyR[,valL[,valR]]]])
 
