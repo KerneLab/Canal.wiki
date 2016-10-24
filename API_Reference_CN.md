@@ -800,6 +800,24 @@ Canal.of([1, 2, 3])
 6
 ```
 
+### foreach(action)
+
+> 对每个数据执行特定的动作。
+
+`action: (data[,index]) -> Void`，动作算子，对传入的数据进行特定的操作，但不需要返回任何值。
+
+```js
+Canal.of([1, 2, 3])
+.foreach(function(d){
+  console.log("This is " + d);
+});
+```
+```js
+This is 1
+This is 2
+This is 3
+```
+
 ### head(): Option\<Value\>
 
 > 获取首个数据，如果存在则返回`Some<Value>`，否则返回`None`。
