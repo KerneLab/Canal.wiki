@@ -87,13 +87,15 @@ a.collect();
 ]
 ```
 
-### Canal.of(source): Canal\<Value\>
+### Canal.of(source[,close]): Canal\<Value\>
 
 > 使用一个函数作为无穷的数据源构造一个Canal实例。
 
 `source: ([index]) -> Value`，数据生成算子；如果返回`Canal.eod()`，则表示迭代终止。
 
 * `index: Integer`，触发此生成计算的序号（从0开始计）。
+
+`close: () -> Void`，关闭算子，当迭代结束时，将执行该动作。
 
 ```js
 var a = Canal.of(function(i) {
