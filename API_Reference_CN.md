@@ -243,26 +243,6 @@ Canal.of([1, 2, 3])
 ]
 ```
 
-### foreach(action)
-
-> 对每一个数据执行特定的动作。
-
-`action: (data[,index]) -> Void`，动作算子，对传入的数据进行特定的操作，但不需要返回任何值。<br />
-注：`foreach`会忽略`action`调用后的任何返回值，只是单纯地将上游数据传递至下游，因为从形式上讲，动作算子并不返回任何值；<br />
-然而，引用型数据在此处确实可以被`action`反向修改，但考虑到不变性原则，不建议在`action`中对数据进行修改。
-
-```js
-Canal.of(["a", "b", "c"])
-.foreach(function(d) {
-  console.log("This is " + d);
-}).collect();
-```
-```js
-This is a
-This is b
-This is c
-```
-
 ### groupBy([kop[,vop]])
 
 > 将数据根据Key进行分组，具有相同Key的数据将归集到同一个数组中，形如`[Key, Array<Value>]`。
@@ -351,6 +331,24 @@ Canal.of([ 1, 2, 3 ])
   [1, 2],
   [2, 3]
 ]
+```
+
+### peek(action)
+
+> 在下游接收数据后，对该数据执行特定的动作。
+
+`action: (data[,index]) -> Void`，动作算子，对传入的数据进行特定的操作，但不需要返回任何值。<br />
+注：`action`仅在下游确定接收了`data`之后才会被执行。
+
+```js
+Canal.of(["a", "b", "c"])
+.peek(function(d) {
+  console.log("This is " + d);
+}).take(2);
+```
+```js
+This is a
+This is b
 ```
 
 ### reverse()
