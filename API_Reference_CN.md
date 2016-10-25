@@ -951,3 +951,37 @@ Canal.pairsOfMap([
   "B": 1
 }
 ```
+
+### Canal.Some(value): Some\<Value\>
+
+> 创建一个`Some`对象，`Some`继承自`Option`。
+
+`value: Value`，值。
+
+```js
+var some = Canal.Some(1);
+console.log(some.or("_"));
+some.map(function(d){
+  return d + 1;
+}).foreach(function(d){
+  console.log(d);
+});
+```
+```js
+1
+2
+```
+
+### Canal.None(): None
+
+> 创建一个`None`对象，`None`继承自`Option`。
+
+```js
+var none = Canal.None();
+console.log(none.or("_"));
+console.log(none.count());
+```
+```js
+_
+0
+```
