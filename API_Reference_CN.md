@@ -95,7 +95,9 @@ a.collect();
 
 * `index: Integer`，触发此生成计算的序号（从0开始计）。
 
-`close: () -> Void`，关闭算子，当迭代结束时，将执行该动作。
+`close: ([number]) -> Void`，关闭算子，当迭代结束时，将执行该动作。
+
+* `number: Integer`，被迭代的数据个数。
 
 ```js
 var a = Canal.of(function(i) {
