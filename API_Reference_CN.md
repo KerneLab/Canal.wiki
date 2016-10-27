@@ -386,6 +386,53 @@ Canal.of([1, 2, 3, 4]).skip(2).collect();
 ]
 ```
 
+### sortBy(kop1[[,asc1][,kop2[,asc2]...]])
+
+> 根据数据数据的Key对数据进行排序。
+
+`kop: (data) -> Key`，Key识别算子；<br />
+`asc: Boolean`，`true`表示按照升序排序，`false`表示按降序排序，默认为`true`。
+
+```js
+Canal.of([ {
+  "id" : 3,
+  "score" : 32
+}, {
+  "id" : 1,
+  "score" : 12
+}, {
+  "id" : 2,
+  "score" : 23
+}, {
+  "id" : 1,
+  "score" : 22
+} ]) //
+.sortBy(function(d)
+{
+  return d.id;
+}, function(d)
+{
+  return d.score;
+}, false).collect();
+```
+```js
+[
+  {
+    "id" : 1,
+    "score" : 22
+  }, {
+    "id" : 1,
+    "score" : 12
+  }, {
+    "id" : 2,
+    "score" : 23
+  }, {
+    "id" : 3,
+    "score" : 32
+  }
+]
+```
+
 ### sortWith([cmp[,asc]])
 
 > 对数据进行排序。
