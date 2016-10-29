@@ -498,6 +498,30 @@ Canal.of([1, 2, 3])
 ]
 ```
 
+### unpack(unpacker)
+
+> 将上游提供的数组型数据进行解包，并将处理后的结果传递给下游。
+
+`unpacker: ([a[,b[,...]]]) -> Value`，解包算子，上游数组中的各个元素将依次作为参数`a,b,...`，返回`Value`作为解包的结果。
+
+```js
+Canal.of([
+  [ 1, 2 ],
+  [ 2, 3 ],
+  [ 3, 4 ]
+]).unpack(function(a, b)
+{
+  return a + b;
+}).collect();
+```
+```js
+[
+  3,
+  5,
+  7
+]
+```
+
 ### zip(that)
 
 > 与另一个Canal实例做拉链操作，即形成一个新的Canal<[Key,Value]>实例，其中Key为本Canal的元素，Value为彼Canal对应位置的元素。
