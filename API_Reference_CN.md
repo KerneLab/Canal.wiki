@@ -634,6 +634,27 @@ Canal.of([
 ]
 ```
 
+### keys([kop])
+
+> 将上游的数据的Key传递至下游。
+
+`kop: (data) -> Key`，Key识别算子，默认为`Kop`。
+
+```js
+Canal.of([
+  [ "a", 1 ],
+  [ "b", 2 ],
+  [ "c", 3 ]
+]).keys().collect();
+```
+```js
+[
+  "a",
+  "b",
+  "c"
+]
+```
+
 ### leftJoin(that[,keyL[,keyR[,valL[,valR]]]])
 
 > 与另一个Canal实例做相等左外连接，join的结果形如`[Key, [ValueL, Option<ValueR>]]`。
@@ -777,6 +798,27 @@ Canal.of([
 [
   ["0", [Some(1), "a"]],
   ["1", [None, "b"]]
+]
+```
+
+### values([vop])
+
+> 将上游数据的Value传递至下游。
+
+`vop: (data) -> Value`，Value识别算子，默认为`Vop`。
+
+```js
+Canal.of([
+  [ "a", 1 ],
+  [ "b", 2 ],
+  [ "c", 3 ]
+]).values().collect();
+```
+```js
+[
+  1,
+  2,
+  3
 ]
 ```
 
