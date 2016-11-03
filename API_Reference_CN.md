@@ -452,6 +452,43 @@ Canal.of([3, 4, 2, 1]).sortWith().collect();
 ]
 ```
 
+### stratifyWith([cmp[,asc]])
+
+> 对数据进行排序分层，相同的层级的数据归集到同一个数组中。
+
+`cmp: (a,b) -> Integer`，比较算子，当`a`小于`b`时返回负数，当`a`大于`b`时返回正数，当`a`等于`b`时返回`0`，`cmp`取`null`或未指定表示使用默认比较算子（Javascript内置比较算子）；<br />
+`asc: Boolean`，`true`表示按照升序排序，`false`表示按降序排序，默认为`true`。
+
+```js
+Canal.of([ {
+  "id" : 4
+}, {
+  "id" : 3
+}, {
+  "id" : 1
+}, {
+  "id" : 3
+} ]).stratifyWith(function(a, b)
+{
+  return a.id - b.id;
+}, false).collect();
+```
+```js
+[ 
+  [ {
+    "id" : 4
+  } ], 
+  [ {
+    "id" : 3
+  }, {
+    "id" : 3
+  } ], 
+  [ {
+    "id" : 1
+  } ] 
+]
+```
+
 ### subtract(that[,eq])
 
 > 与另一个Canal实例取差集，将属于本Canal但不属于另一个Canal的数据传输至下游。<br />
