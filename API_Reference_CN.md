@@ -452,6 +452,43 @@ Canal.of([3, 4, 2, 1]).sortWith().collect();
 ]
 ```
 
+### stratifyBy(kop1[[,asc1][,kop2[,asc2]...]])
+
+> 根据数据数据的Key对数据进行排序分层，相同的层级的数据归集到同一个数组中。
+
+`kop: (data) -> Key`，Key识别算子；<br />
+`asc: Boolean`，`true`表示按照升序排序，`false`表示按降序排序，默认为`true`。
+
+```js
+Canal.of([ {
+  "id" : 4
+}, {
+  "id" : 3
+}, {
+  "id" : 1
+}, {
+  "id" : 3
+} ]).stratifyBy(function(d)
+{
+  return d.id;
+}, true).collect();
+```
+```js
+[ 
+  [ {
+    "id" : 1
+  } ], 
+  [ {
+    "id" : 3
+  }, {
+    "id" : 3
+  } ], 
+  [ {
+    "id" : 4
+  } ] 
+]
+```
+
 ### stratifyWith([cmp[,asc]])
 
 > 对数据进行排序分层，相同的层级的数据归集到同一个数组中。
