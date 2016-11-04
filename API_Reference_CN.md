@@ -561,6 +561,17 @@ Canal.of([1, 2, 3])
 `item: {merger: (Array[Data]) -> Value, part: [kop1[[,asc1][,kop2[,asc2]...], order: [kop1[[,asc1][,kop2[,asc2]...]}`，窗口算子。
 
 ```js
+function sum(mapper)
+{
+  return function(part)
+  {
+    return Canal.of(part).map(mapper)
+    .reduce(function(a, b)
+    {
+      return a + b;
+    }).get();
+  };
+}
 Canal.of([
   {"id":1,"sex":1,"grp":0,"sal":3032},
   {"id":2,"sex":1,"grp":1,"sal":2153},
