@@ -163,17 +163,11 @@ Canal.of([1, 2, 3])
 ]
 ```
 
-### distinct([eq])
+### distinct([cmp])
 
 > 去除数据中的重复项。
 
-`eq: (a,b) -> Boolean`，判等算子，当且仅当`a`与`b`相同时返回`true`，否则返回`false`；<br />
-> 默认判等算子为
-> ```js
-> function(a, b) {
->   return a === b;
-> }
-> ```
+`cmp: (a,b) -> Number`，比较算子，当`a`小于`b`时返回负数，当`a`大于`b`时返回正数，当`a`等于`b`时返回`0`，`cmp`取`null`或未指定表示使用默认比较算子（Javascript内置比较算子）。
 
 ```js
 Canal.of([ 1, 2, 2, 3 ]).distinct().collect();
@@ -268,19 +262,13 @@ Canal.of([
 ]
 ```
 
-### intersection(that[,eq])
+### intersection(that[,cmp])
 
 > 与另一个Canal实例取交集，将既属于本Canal又属于另一个Canal的数据传输至下游。<br />
 > 注：交集结果中不会有重复元素。
 
 `that: Canal`，另一个Canal实例；<br />
-`eq: (a,b) -> Boolean`，判等算子，当且仅当`a`与`b`相同时返回`true`，否则返回`false`。
-> 默认判等算子为
-> ```js
-> function(a, b) {
->   return a === b;
-> }
-> ```
+`cmp: (a,b) -> Number`，比较算子，当`a`小于`b`时返回负数，当`a`大于`b`时返回正数，当`a`等于`b`时返回`0`，`cmp`取`null`或未指定表示使用默认比较算子（Javascript内置比较算子）。
 
 ```js
 Canal.of([1, 2, 3])
@@ -493,7 +481,7 @@ Canal.of([ {
 
 > 对数据进行排序分层，相同的层级的数据归集到同一个数组中。
 
-`cmp: (a,b) -> Integer`，比较算子，当`a`小于`b`时返回负数，当`a`大于`b`时返回正数，当`a`等于`b`时返回`0`，`cmp`取`null`或未指定表示使用默认比较算子（Javascript内置比较算子）；<br />
+`cmp: (a,b) -> Number`，比较算子，当`a`小于`b`时返回负数，当`a`大于`b`时返回正数，当`a`等于`b`时返回`0`，`cmp`取`null`或未指定表示使用默认比较算子（Javascript内置比较算子）；<br />
 `asc: Boolean`，`true`表示按照升序排序，`false`表示按降序排序，默认为`true`。
 
 ```js
@@ -526,19 +514,13 @@ Canal.of([ {
 ]
 ```
 
-### subtract(that[,eq])
+### subtract(that[,cmp])
 
 > 与另一个Canal实例取差集，将属于本Canal但不属于另一个Canal的数据传输至下游。<br />
 > 注：差集结果中可能存在重复元素，当且仅当本Canal中的数据存在重复且不属于另一个Canal。
 
 `that: Canal`，另一个Canal实例；<br />
-`eq: (a,b) -> Boolean`，判等算子，当且仅当`a`与`b`相同时返回`true`，否则返回`false`。
-> 默认判等算子为
-> ```js
-> function(a, b) {
->   return a === b;
-> }
-> ```
+`cmp: (a,b) -> Number`，比较算子，当`a`小于`b`时返回负数，当`a`大于`b`时返回正数，当`a`等于`b`时返回`0`，`cmp`取`null`或未指定表示使用默认比较算子（Javascript内置比较算子）。
 
 ```js
 Canal.of([1, 2, 3])
