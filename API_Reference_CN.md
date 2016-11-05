@@ -554,46 +554,6 @@ Canal.of([1, 2, 3])
 ]
 ```
 
-### window(item1[,item2,...])
-
-> 计算窗口函数。
-
-`item: {merger: (Array[Data]) -> Value, part: [kop1[[,asc1][,kop2[,asc2]...], order: [kop1[[,asc1][,kop2[,asc2]...]}`，窗口算子。
-
-```js
-function sum(mapper)
-{
-  return function(part)
-  {
-    return Canal.of(part).map(mapper)
-    .reduce(function(a, b)
-    {
-      return a + b;
-    }).get();
-  };
-}
-Canal.of([
-  {"id":1,"sex":1,"grp":0,"sal":3032},
-  {"id":2,"sex":1,"grp":1,"sal":2153},
-  {"id":3,"sex":2,"grp":0,"sal":2545},
-  {"id":4,"sex":1,"grp":1,"sal":1894}
-]).window(
-  Canal.item(sum(function(d){return d.id;}))
-    .partBy(function(d){return d.grp;})
-    .orderBy(function(d){return d.sex;}),
-  Canal.item(sum(function(d){return d.sal;}))
-    .partBy(function(d){return d.grp;}, function(d){return d.sex;})
-).collect();
-```
-```js
-[
-  [{"id":1,"sex":1,"grp":0,"sal":3032}, 1, 3032],
-  [{"id":3,"sex":2,"grp":0,"sal":2545}, 4, 2545],
-  [{"id":2,"sex":1,"grp":1,"sal":2153}, 6, 4047],
-  [{"id":4,"sex":1,"grp":1,"sal":1894}, 6, 4047]
-]
-```
-
 ### zip(that)
 
 > 与另一个Canal实例做拉链操作，即形成一个新的Canal<[Key,Value]>实例，其中Key为本Canal的元素，Value为彼Canal对应位置的元素。
@@ -986,6 +946,46 @@ Canal.of([
   3,
   5,
   7
+]
+```
+
+### window(item1[,item2,...])
+
+> 计算窗口函数。
+
+`item: {merger: (Array[Data]) -> Value, part: [kop1[[,asc1][,kop2[,asc2]...], order: [kop1[[,asc1][,kop2[,asc2]...]}`，窗口算子。
+
+```js
+function sum(mapper)
+{
+  return function(part)
+  {
+    return Canal.of(part).map(mapper)
+    .reduce(function(a, b)
+    {
+      return a + b;
+    }).get();
+  };
+}
+Canal.of([
+  {"id":1,"sex":1,"grp":0,"sal":3032},
+  {"id":2,"sex":1,"grp":1,"sal":2153},
+  {"id":3,"sex":2,"grp":0,"sal":2545},
+  {"id":4,"sex":1,"grp":1,"sal":1894}
+]).toRows().window(
+  Canal.item(sum(function(d){return d.id;}))
+    .partBy(function(d){return d.grp;})
+    .orderBy(function(d){return d.sex;}),
+  Canal.item(sum(function(d){return d.sal;}))
+    .partBy(function(d){return d.grp;}, function(d){return d.sex;})
+).collect();
+```
+```js
+[
+  [{"id":1,"sex":1,"grp":0,"sal":3032}, 1, 3032],
+  [{"id":3,"sex":2,"grp":0,"sal":2545}, 4, 2545],
+  [{"id":2,"sex":1,"grp":1,"sal":2153}, 6, 4047],
+  [{"id":4,"sex":1,"grp":1,"sal":1894}, 6, 4047]
 ]
 ```
 
