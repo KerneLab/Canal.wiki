@@ -970,14 +970,15 @@ Canal.of([
 
 > 计算窗口函数。
 
-`item: {merger: (Array[Data]) -> Value, part: [kop1[[,asc1][,kop2[,asc2]...], order: [kop1[[,asc1][,kop2[,asc2]...]}`，窗口算子。
+`item: {merger: (Array[Row]) -> Value, part: [kop1[[,asc1][,kop2[,asc2]...], order: [kop1[[,asc1][,kop2[,asc2]...]}`，窗口算子。
 
 ```js
-function sum(mapper)
+function sum(unpacker)
 {
   return function(part)
   {
-    return Canal.of(part).map(mapper)
+    return Canal.of(part)
+    .unpack(unpacker)
     .reduce(function(a, b)
     {
       return a + b;
