@@ -69,21 +69,22 @@ Javascript中的基础数据类型都满足不变性，但一些高级数据结�
 
 ## 常用方法
 
-### Canal.of(source): Canal\<Value\>
+### Canal.of(source[,begin[,end]]): Canal\<Value\>
 
 > 使用一个数组作为数据源构造一个Canal实例。
 
-`source: Array<Value>`，Array型数据源。
+`source: Array<Value>`，Array型数据源；<br />
+`begin: Integer`，起始下标（含），默认为0；<br />
+`end: Integer`，结束下标（不含），默认为数组长度。<br />
 
 ```js
-var a = Canal.of([ 1, 2, 3 ]);
+var a = Canal.of([ 0, 1, 2, 3 ], 1, 3);
 a.collect();
 ```
 ```js
 [
   1,
-  2,
-  3
+  2
 ]
 ```
 
