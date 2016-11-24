@@ -976,10 +976,10 @@ Canal.of([
 ```js
 function sum(unpacker)
 {
-  return function(part)
+  return function(rows, begin, end, current)
   {
-    return Canal.of(part)
-    .unpack(unpacker)
+    return Canal.of(rows, begin, end) //
+    .unpack(unpacker) //
     .reduce(function(a, b)
     {
       return a + b;
