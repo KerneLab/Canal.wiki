@@ -988,6 +988,8 @@ function sum(unpacker)
     }).get();
   };
 }
+```
+```js
 Canal.of([
   {"id":1,"sex":1,"grp":0,"sal":3032},
   {"id":2,"sex":1,"grp":1,"sal":2153},
@@ -1004,6 +1006,25 @@ Canal.of([
     .partBy(function(d){return d.grp;})
     .orderBy(function(d){return d.sal;})
     .between(null,0)
+).collect();
+```
+在ES6中可简化为：
+```js
+Canal.of([
+  {"id":1,"sex":1,"grp":0,"sal":3032},
+  {"id":2,"sex":1,"grp":1,"sal":2153},
+  {"id":3,"sex":2,"grp":0,"sal":2545},
+  {"id":4,"sex":1,"grp":1,"sal":1894}
+]).toRows().window(
+  Canal.item(sum(d=>d.id))
+    .partBy(d=>d.grp)
+    .orderBy(d=>d.sex),
+  Canal.item(sum(d=>d.sal))
+    .partBy(d=>d.grp, d=>d.sex),
+  Canal.item(sum(d=>d.sal))
+    .partBy(d=>d.grp)
+    .orderBy(d=>d.sal)
+    .between(null, 0)
 ).collect();
 ```
 ```js
