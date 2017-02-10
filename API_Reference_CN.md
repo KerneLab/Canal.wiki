@@ -41,14 +41,14 @@ Vop = function(data) {
 ### Lambda表达式
 
 本文采用如下记法来表示Lambda表达式：
-> * `(in) -> out`，表示接受一个参数，并返回一个值；
-> * `(in1,in2) -> Void`，表示接受两个参数，但不返回任何值；
-> * `() -> out`，表示不接受任何参数，但返回一个值。
+> * `(in) => out`，表示接受一个参数，并返回一个值；
+> * `(in1,in2) => Void`，表示接受两个参数，但不返回任何值；
+> * `() => out`，表示不接受任何参数，但返回一个值。
 
 ### 可选参数
 
 一些函数为了使用上的便利，在调用时允许不指定某些参数的取值，本文使用`[]`表示其为可选。
-> `(data[,index]) -> Value`，表示该Lambda表达式至少接受一个参数，第二个参数index为可选。
+> `(data[,index]) => Value`，表示该Lambda表达式至少接受一个参数，第二个参数index为可选。
 
 ### 不变性
 
@@ -92,11 +92,11 @@ a.collect();
 
 > 使用一个函数作为无穷的数据源构造一个Canal实例。
 
-`source: ([index]) -> Value`，数据生成算子；如果返回`Canal.eod()`，则表示迭代终止。
+`source: ([index]) => Value`，数据生成算子；如果返回`Canal.eod()`，则表示迭代终止。
 
 * `index: Integer`，触发此生成计算的序号（从0开始计）。
 
-`close: ([number]) -> Void`，关闭算子，当迭代结束时，将执行该动作。
+`close: ([number]) => Void`，关闭算子，当迭代结束时，将执行该动作。
 
 * `number: Integer`，被迭代的数据个数。
 
@@ -168,7 +168,7 @@ Canal.of([1, 2, 3])
 
 > 去除数据中的重复项。
 
-`cmp: (a,b) -> Number`，比较算子，当`a`小于`b`时返回负数，当`a`大于`b`时返回正数，当`a`等于`b`时返回`0`，`cmp`取`null`或未指定表示使用默认比较算子（Javascript内置比较算子）。
+`cmp: (a,b) => Number`，比较算子，当`a`小于`b`时返回负数，当`a`大于`b`时返回正数，当`a`等于`b`时返回`0`，`cmp`取`null`或未指定表示使用默认比较算子（Javascript内置比较算子）。
 
 ```js
 Canal.of([ 1, 2, 2, 3 ]).distinct().collect();
@@ -185,7 +185,7 @@ Canal.of([ 1, 2, 2, 3 ]).distinct().collect();
 
 > 对数据进行筛选。
 
-`pred: (data[,index]) -> Boolean`，筛选算子，当且仅当`data`需要被保留时返回`true`，`index`是数据的序号（从0开始计）。
+`pred: (data[,index]) => Boolean`，筛选算子，当且仅当`data`需要被保留时返回`true`，`index`是数据的序号（从0开始计）。
 
 ```js
 Canal.of([ 1, 2, 3 ])
@@ -220,7 +220,7 @@ Canal.of([ 1, 2, 3 ]).first(2).collect();
 
 > 将单个数据映射为一个列表进入下游。
 
-`mapper: (data[,index]) -> Array`
+`mapper: (data[,index]) => Array`
 * `data`，数据本身；
 * `index`，数据的序号（从0开始计）；
 * `Array`，转换后的数据列表。
@@ -246,8 +246,8 @@ Canal.of([1, 2, 3])
 
 > 将数据根据Key进行分组，具有相同Key的数据将归集到同一个数组中，形如`[Key, Array<Value>]`。
 
-`kop: (data) -> Key`，Key的识别算子，默认为`Kop`；<br />
-`vop: (data) -> Value`，Value的识别算子，默认为`Vop`。
+`kop: (data) => Key`，Key的识别算子，默认为`Kop`；<br />
+`vop: (data) => Value`，Value的识别算子，默认为`Vop`。
 
 ```js
 Canal.of([
@@ -269,7 +269,7 @@ Canal.of([
 > 注：交集结果中不会有重复元素。
 
 `that: Canal`，另一个Canal实例；<br />
-`cmp: (a,b) -> Number`，比较算子，当`a`小于`b`时返回负数，当`a`大于`b`时返回正数，当`a`等于`b`时返回`0`，`cmp`取`null`或未指定表示使用默认比较算子（Javascript内置比较算子）。
+`cmp: (a,b) => Number`，比较算子，当`a`小于`b`时返回负数，当`a`大于`b`时返回正数，当`a`等于`b`时返回`0`，`cmp`取`null`或未指定表示使用默认比较算子（Javascript内置比较算子）。
 
 ```js
 Canal.of([1, 2, 3])
@@ -287,7 +287,7 @@ Canal.of([1, 2, 3])
 
 > 将数据映射为Pair，使用Key识别算子生成Key，数据本身作为Value。
 
-`kop: (data[,index]) -> Key`，Key识别算子，从数据中提取Key。
+`kop: (data[,index]) => Key`，Key识别算子，从数据中提取Key。
 
 ```js
 Canal.of([1, 2, 3])
@@ -307,7 +307,7 @@ Canal.of([1, 2, 3])
 
 > 对数据进行映射转换。
 
-`mapper: (data[,index]) -> Value`，映射算子。
+`mapper: (data[,index]) => Value`，映射算子。
 * `data`，数据本身；
 * `index`，数据的序号（从0开始计）；
 * `Value`，映射后的数据。
@@ -330,7 +330,7 @@ Canal.of([ 1, 2, 3 ])
 
 > 在下游接收数据后，对该数据执行特定的动作。
 
-`action: (data[,index]) -> Void`，动作算子，对传入的数据进行特定的操作，但不需要返回任何值。<br />
+`action: (data[,index]) => Void`，动作算子，对传入的数据进行特定的操作，但不需要返回任何值。<br />
 注：`action`仅在下游确定接收了`data`之后才会被执行。
 
 ```js
@@ -379,7 +379,7 @@ Canal.of([1, 2, 3, 4]).skip(2).collect();
 
 > 根据数据数据的Key对数据进行排序。
 
-`kop: (data) -> Key`，Key识别算子；<br />
+`kop: (data) => Key`，Key识别算子；<br />
 `asc: Boolean`，`true`表示按照升序排序，`false`表示按降序排序，默认为`true`。
 
 ```js
@@ -426,7 +426,7 @@ Canal.of([ {
 
 > 对数据进行排序。
 
-`cmp: (a,b) -> Number`，比较算子，当`a`小于`b`时返回负数，当`a`大于`b`时返回正数，当`a`等于`b`时返回`0`，`cmp`取`null`或未指定表示使用默认比较算子（Javascript内置比较算子）；<br />
+`cmp: (a,b) => Number`，比较算子，当`a`小于`b`时返回负数，当`a`大于`b`时返回正数，当`a`等于`b`时返回`0`，`cmp`取`null`或未指定表示使用默认比较算子（Javascript内置比较算子）；<br />
 `asc: Boolean`，`true`表示按照升序排序，`false`表示按降序排序，默认为`true`。
 
 ```js
@@ -445,7 +445,7 @@ Canal.of([3, 4, 2, 1]).sortWith().collect();
 
 > 根据数据数据的Key对数据进行排序分层，相同的层级的数据归集到同一个数组中。
 
-`kop: (data) -> Key`，Key识别算子；<br />
+`kop: (data) => Key`，Key识别算子；<br />
 `asc: Boolean`，`true`表示按照升序排序，`false`表示按降序排序，默认为`true`。
 
 ```js
@@ -482,7 +482,7 @@ Canal.of([ {
 
 > 对数据进行排序分层，相同的层级的数据归集到同一个数组中。
 
-`cmp: (a,b) -> Number`，比较算子，当`a`小于`b`时返回负数，当`a`大于`b`时返回正数，当`a`等于`b`时返回`0`，`cmp`取`null`或未指定表示使用默认比较算子（Javascript内置比较算子）；<br />
+`cmp: (a,b) => Number`，比较算子，当`a`小于`b`时返回负数，当`a`大于`b`时返回正数，当`a`等于`b`时返回`0`，`cmp`取`null`或未指定表示使用默认比较算子（Javascript内置比较算子）；<br />
 `asc: Boolean`，`true`表示按照升序排序，`false`表示按降序排序，默认为`true`。
 
 ```js
@@ -521,7 +521,7 @@ Canal.of([ {
 > 注：差集结果中可能存在重复元素，当且仅当本Canal中的数据存在重复且不属于另一个Canal。
 
 `that: Canal`，另一个Canal实例；<br />
-`cmp: (a,b) -> Number`，比较算子，当`a`小于`b`时返回负数，当`a`大于`b`时返回正数，当`a`等于`b`时返回`0`，`cmp`取`null`或未指定表示使用默认比较算子（Javascript内置比较算子）。
+`cmp: (a,b) => Number`，比较算子，当`a`小于`b`时返回负数，当`a`大于`b`时返回正数，当`a`等于`b`时返回`0`，`cmp`取`null`或未指定表示使用默认比较算子（Javascript内置比较算子）。
 
 ```js
 Canal.of([1, 2, 3])
@@ -538,7 +538,7 @@ Canal.of([1, 2, 3])
 
 > 将数据转换为用数组表示的行数据。
 
-`vod: (data) -> Value`，Value识别算子，默认返回数据本身。
+`vod: (data) => Value`，Value识别算子，默认返回数据本身。
 
 ```js
 Canal.of([ 1, 2, 3 ]).toRows().collect();
@@ -625,14 +625,14 @@ Canal.of([
 > 对拥有相同Key的数据进行折叠。<br />
 > 注：本操作为中间转换。
 
-`zero: ([key]) -> R`，使用该组数据的`key`为该组数据构造一个折叠初始值；<br />
-`folder: (last,data) -> R`，折叠算子。
+`zero: ([key]) => R`，使用该组数据的`key`为该组数据构造一个折叠初始值；<br />
+`folder: (last,data) => R`，折叠算子。
 * `last: R`，上一次折叠的结果，初次折叠取值为`zero`所构造的初始值；
 * `data: Value`，本次折叠所需要处理的数据；
 * `R`，折叠返回的数据。
 
-`kop: (data) -> Key`，Key的识别算子，默认为`Kop`；<br />
-`vop: (data) -> Value`，Value的识别算子，默认为`Vop`。
+`kop: (data) => Key`，Key的识别算子，默认为`Kop`；<br />
+`vop: (data) => Value`，Value的识别算子，默认为`Vop`。
 
 ```js
 Canal.of([
@@ -657,10 +657,10 @@ Canal.of([
 > 与另一个Canal实例做相等全外连接，join的结果形如`[Key, [Option<ValueL>, Option<ValueR>]]`。
 
 `that: Canal`，另一个Canal实例，右侧数据；<br />
-`keyL: (data) -> Key`，左侧数据（本Canal）的Key识别算子，默认为`Kop`；<br />
-`keyR: (data) -> Key`，右侧数据（彼Canal）的Key识别算子，默认为`Kop`；<br />
-`valL: (data) -> Value`，左侧数据（本Canal）的Value识别算子，默认为`Vop`；<br />
-`valR: (data) -> Value`，右侧数据（彼Canal）的Value识别算子，默认为`Vop`。
+`keyL: (data) => Key`，左侧数据（本Canal）的Key识别算子，默认为`Kop`；<br />
+`keyR: (data) => Key`，右侧数据（彼Canal）的Key识别算子，默认为`Kop`；<br />
+`valL: (data) => Value`，左侧数据（本Canal）的Value识别算子，默认为`Vop`；<br />
+`valR: (data) => Value`，右侧数据（彼Canal）的Value识别算子，默认为`Vop`。
 
 ```js
 Canal.of([
@@ -684,10 +684,10 @@ Canal.of([
 > 与另一个Canal实例做相等内连接，join的结果形如`[Key, [ValueL, ValueR]]`。
 
 `that: Canal`，另一个Canal实例，右侧数据；<br />
-`keyL: (data) -> Key`，左侧数据（本Canal）的Key识别算子，默认为`Kop`；<br />
-`keyR: (data) -> Key`，右侧数据（彼Canal）的Key识别算子，默认为`Kop`；<br />
-`valL: (data) -> Value`，左侧数据（本Canal）的Value识别算子，默认为`Vop`；<br />
-`valR: (data) -> Value`，右侧数据（彼Canal）的Value识别算子，默认为`Vop`。
+`keyL: (data) => Key`，左侧数据（本Canal）的Key识别算子，默认为`Kop`；<br />
+`keyR: (data) => Key`，右侧数据（彼Canal）的Key识别算子，默认为`Kop`；<br />
+`valL: (data) => Value`，左侧数据（本Canal）的Value识别算子，默认为`Vop`；<br />
+`valR: (data) => Value`，右侧数据（彼Canal）的Value识别算子，默认为`Vop`。
 
 ```js
 Canal.of([
@@ -712,7 +712,7 @@ Canal.of([
 
 > 将上游的数据的Key传递至下游。
 
-`kop: (data) -> Key`，Key识别算子，默认为`Kop`。
+`kop: (data) => Key`，Key识别算子，默认为`Kop`。
 
 ```js
 Canal.of([
@@ -734,10 +734,10 @@ Canal.of([
 > 与另一个Canal实例做相等左外连接，join的结果形如`[Key, [ValueL, Option<ValueR>]]`。
 
 `that: Canal`，另一个Canal实例，右侧数据；<br />
-`keyL: (data) -> Key`，左侧数据（本Canal）的Key识别算子，默认为`Kop`；<br />
-`keyR: (data) -> Key`，右侧数据（彼Canal）的Key识别算子，默认为`Kop`；<br />
-`valL: (data) -> Value`，左侧数据（本Canal）的Value识别算子，默认为`Vop`；<br />
-`valR: (data) -> Value`，右侧数据（彼Canal）的Value识别算子，默认为`Vop`。
+`keyL: (data) => Key`，左侧数据（本Canal）的Key识别算子，默认为`Kop`；<br />
+`keyR: (data) => Key`，右侧数据（彼Canal）的Key识别算子，默认为`Kop`；<br />
+`valL: (data) => Value`，左侧数据（本Canal）的Value识别算子，默认为`Vop`；<br />
+`valR: (data) => Value`，右侧数据（彼Canal）的Value识别算子，默认为`Vop`。
 
 ```js
 Canal.of([
@@ -763,7 +763,7 @@ Canal.of([
 
 > 对join结果进行映射转换。
 
-`mapper: (valL[,valR[,key]]) -> Value`，joint映射算子。
+`mapper: (valL[,valR[,key]]) => Value`，joint映射算子。
 * `valL`，左侧join值；
 * `valR`，右侧join值；
 * `key`，join的Key；
@@ -795,7 +795,7 @@ Canal.of([
 
 > 将Pair的值进行映射，通常用于处理`groupBy()`后的数据。
 
-`mapper: (data[,key]) -> Value`，将Pair的值转换为Value。
+`mapper: (data[,key]) => Value`，将Pair的值转换为Value。
 * `data`，Pair中的Value；
 * `key`，Pair中的Key。
 
@@ -829,9 +829,9 @@ Canal.of([
 > 对拥有相同Key的数据进行归约。<br />
 > 注：本操作为中间转换。
 
-`reducer: (a, b) -> c`，归约算子，将`a`与`b`归约为`c`；<br />
-`kop: (data) -> Key`，Key的识别算子，默认为`Kop`；<br />
-`vop: (data) -> Value`，Value的识别算子，默认为`Vop`。
+`reducer: (a, b) => c`，归约算子，将`a`与`b`归约为`c`；<br />
+`kop: (data) => Key`，Key的识别算子，默认为`Kop`；<br />
+`vop: (data) => Value`，Value的识别算子，默认为`Vop`。
 
 ```js
 Canal.of([
@@ -854,10 +854,10 @@ Canal.of([
 > 与另一个Canal实例做相等右外连接，join的结果形如`[Key, [Option<ValueL>, ValueR]]`。
 
 `that: Canal`，另一个Canal实例，右侧数据；<br />
-`keyL: (data) -> Key`，左侧数据（本Canal）的Key识别算子，默认为`Kop`；<br />
-`keyR: (data) -> Key`，右侧数据（彼Canal）的Key识别算子，默认为`Kop`；<br />
-`valL: (data) -> Value`，左侧数据（本Canal）的Value识别算子，默认为`Vop`；<br />
-`valR: (data) -> Value`，右侧数据（彼Canal）的Value识别算子，默认为`Vop`。
+`keyL: (data) => Key`，左侧数据（本Canal）的Key识别算子，默认为`Kop`；<br />
+`keyR: (data) => Key`，右侧数据（彼Canal）的Key识别算子，默认为`Kop`；<br />
+`valL: (data) => Value`，左侧数据（本Canal）的Value识别算子，默认为`Vop`；<br />
+`valR: (data) => Value`，右侧数据（彼Canal）的Value识别算子，默认为`Vop`。
 
 ```js
 Canal.of([
@@ -879,7 +879,7 @@ Canal.of([
 
 > 将上游数据的Value传递至下游。
 
-`vop: (data) -> Value`，Value识别算子，默认为`Vop`。
+`vop: (data) => Value`，Value识别算子，默认为`Vop`。
 
 ```js
 Canal.of([
@@ -904,7 +904,7 @@ Canal.of([
 
 > 对数组型数据进行挑选。
 
-`pred: ([a[,b[,...]]]) -> Boolean`，挑选算子，上游数组中的各个元素将依次作为参数`a,b,...`，当且仅当数组需要被保留时返回`true`。
+`pred: ([a[,b[,...]]]) => Boolean`，挑选算子，上游数组中的各个元素将依次作为参数`a,b,...`，当且仅当数组需要被保留时返回`true`。
 
 ```js
 Canal.of([
@@ -949,7 +949,7 @@ Canal.of([
 
 > 将上游提供的数组型数据进行解包，并将处理后的结果传递给下游。
 
-`unpacker: ([a[,b[,...]]]) -> Value`，解包算子，上游数组中的各个元素将依次作为参数`a,b,...`，返回`Value`作为解包的结果。
+`unpacker: ([a[,b[,...]]]) => Value`，解包算子，上游数组中的各个元素将依次作为参数`a,b,...`，返回`Value`作为解包的结果。
 
 ```js
 Canal.of([
@@ -973,7 +973,7 @@ Canal.of([
 
 > 计算窗口函数。
 
-`item: {merger: (Array[Row]) -> Value, part: [kop1[[,asc1][,kop2[,asc2]...], order: [kop1[[,asc1][,kop2[,asc2]...]}`，窗口算子。
+`item: {merger: (Array[Row]) => Value, part: [kop1[[,asc1][,kop2[,asc2]...], order: [kop1[[,asc1][,kop2[,asc2]...]}`，窗口算子。
 
 ```js
 function sum(unpacker)
@@ -1068,7 +1068,7 @@ Canal.of([1, 2, 3]).count();
 
 > 收集各值与其个数的对应关系到一个映射对象中，并返回该对象。
 
-`vop: (data) -> Value`，数据的Value识别算子，默认为：
+`vop: (data) => Value`，数据的Value识别算子，默认为：
 ```js
 function(d) {
   return d;
@@ -1090,7 +1090,7 @@ Canal.of([1, 1, 2]).countByValue();
 > 对数据进行折叠，并返回折叠得到最终的值。
 
 `zero: R`，折叠的初始值；<br />
-`folder: (last, data) -> R`，折叠算子。
+`folder: (last, data) => R`，折叠算子。
 * `last: R`，上一次折叠的结果，初次折叠取值为`zero`；
 * `data: Value`，本次折叠所需要处理的数据；
 * `R`，折叠返回的数据，如果不返回（或返回`undefined`），则默认取last作为返回值。
@@ -1111,7 +1111,7 @@ Canal.of([1, 2, 3])
 
 > 对每个数据执行特定的动作。
 
-`action: (data[,index]) -> Void`，动作算子，对传入的数据进行特定的操作，但不需要返回任何值。
+`action: (data[,index]) => Void`，动作算子，对传入的数据进行特定的操作，但不需要返回任何值。
 
 ```js
 Canal.of([1, 2, 3])
@@ -1140,7 +1140,7 @@ Canal.of([1, 2, 3]).head().get();
 
 > 对数据进行归约，并返回归约结果，如果上游数据非空则返回`Some<Value>`，否则返回`None`。
 
-`reducer: (a, b) -> c`，归约算子，将`a`与`b`归约为`c`。
+`reducer: (a, b) => c`，归约算子，将`a`与`b`归约为`c`。
 
 注：`a`、`b`和`c`的类型必须一致（如需不一致，请使用`fold`方法），且归约过程满足交换律与结合律。
 
@@ -1177,8 +1177,8 @@ Canal.of([1, 2, 3]).take(2);
 > 将数据收集为一个`Map`对象。<br />
 > 注：本方法返回的结果中只会保留唯一的Key，即便上游Pair数据的Key存在重复。
 
-`kop: (data) -> Key`，Key识别算子，默认为`Kop`；<br />
-`vop: (data) -> Value`，Value识别算子，默认为`Vop`。
+`kop: (data) => Key`，Key识别算子，默认为`Kop`；<br />
+`vop: (data) => Value`，Value识别算子，默认为`Vop`。
 
 ```js
 Canal.of([
@@ -1199,7 +1199,7 @@ Canal.of([
 
 > 统计数据中各个Key的个数。
 
-`kop: (data) -> Key`，Key识别算子，默认为`Kop`。
+`kop: (data) => Key`，Key识别算子，默认为`Kop`。
 
 ```js
 Canal.of([
