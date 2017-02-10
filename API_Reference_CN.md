@@ -791,7 +791,7 @@ Canal.of([
 ]
 ```
 
-### mapValues(mapper[,kop[,vop]])
+### mapValues(mapper[,vop[,kop]])
 
 > 将Pair的值进行映射，通常用于处理`groupBy()`后的数据。
 
@@ -799,8 +799,8 @@ Canal.of([
 * `data`，Pair中的Value；
 * `key`，Pair中的Key。
 
-`kop`，对上游数据的Key识别算子，默认为`Kop`；<br />
-`vop`，对上游数据的Value识别算子，默认为`Vop`。
+`vop`，对上游数据的Value识别算子，默认为`Vop`；<br />
+`kop`，对上游数据的Key识别算子，默认为`Kop`。
 
 ```js
 Canal.of([
