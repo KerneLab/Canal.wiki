@@ -135,9 +135,190 @@ a.collect();
 ]
 ```
 
+## 通用终结操作
+
+Canal定义了一组终结操作，这些操作会对上游Canal的数据进行运算，并返回Array、Map等实际的值数据。
+
+### collect(): Array\<Value\>
+
+> 收集Canal中的数据到一个数组中，并返回该数组。
+
+```js
+Canal.of([1, 2, 3]).collect();
+```
+```js
+[
+  1,
+  2,
+  3
+]
+```
+
+### count(): Integer
+
+> 计算并返回Canal中数据的个数。
+
+```js
+Canal.of([1, 2, 3]).count();
+```
+```js
+3
+```
+
+### countByValue([vop]): Map\<value,count\>
+
+> 收集各值与其个数的对应关系到一个映射对象中，并返回该对象。
+
+`vop: (data) => Value`，数据的Value识别算子，默认为：
+```js
+function(d) {
+  return d;
+}
+```
+
+```js
+Canal.of([1, 1, 2]).countByValue();
+```
+```js
+{
+  "1": 2,
+  "2": 1
+}
+```
+
+### fold(zero, folder): R
+
+> 对数据进行折叠，并返回折叠得到最终的值。
+
+`zero: R`，折叠的初始值；<br />
+`folder: (last, data) => R`，折叠算子。
+* `last: R`，上一次折叠的结果，初次折叠取值为`zero`；
+* `data: Value`，本次折叠所需要处理的数据；
+* `R`，折叠返回的数据，如果不返回（或返回`undefined`），则默认取last作为返回值。
+
+注：`R`与`Value`的类型可以不同。
+
+```js
+Canal.of([1, 2, 3])
+.fold(0, function(last, data) {
+  return last + data;
+});
+```
+```js
+6
+```
+
+### foreach(action)
+
+> 对每个数据执行特定的动作。
+
+`action: (data[,index]) => Void`，动作算子，对传入的数据进行特定的操作，但不需要返回任何值。
+
+```js
+Canal.of([1, 2, 3])
+.foreach(function(d){
+  console.log("This is " + d);
+});
+```
+```js
+This is 1
+This is 2
+This is 3
+```
+
+### head(): Option\<Value\>
+
+> 获取首个数据，如果存在则返回`Some<Value>`，否则返回`None`。
+
+```js
+Canal.of([1, 2, 3]).head().get();
+```
+```js
+1
+```
+
+### reduce(reducer): Option\<Value\>
+
+> 对数据进行归约，并返回归约结果，如果上游数据非空则返回`Some<Value>`，否则返回`None`。
+
+`reducer: (a, b) => c`，归约算子，将`a`与`b`归约为`c`。
+
+注：`a`、`b`和`c`的类型必须一致（如需不一致，请使用`fold`方法），且归约过程满足交换律与结合律。
+
+```js
+Canal.of([1, 2, 3, 4])
+.reduce(function(a, b){
+  return a * b;
+}).get();
+```
+```js
+24
+```
+
+### take(num): Array\<Value\>
+
+> 收集前`num`个数据到一个数组中，并返回该数组。
+
+`num: Integer`，需要收集的数据个数。
+
+```js
+Canal.of([1, 2, 3]).take(2);
+```
+```js
+[
+  1,
+  2
+]
+```
+
+## Pair终结操作
+
+### collectAsMap([kop[,vop]]): Object\<Key, Value\>
+
+> 将数据收集为一个`Map`对象。<br />
+> 注：本方法返回的结果中只会保留唯一的Key，即便上游Pair数据的Key存在重复。
+
+`kop: (data) => Key`，Key识别算子，默认为`Kop`；<br />
+`vop: (data) => Value`，Value识别算子，默认为`Vop`。
+
+```js
+Canal.of([
+  ["a", 1],
+  ["b", 2],
+  ["c", 3]
+]).collectAsMap();
+```
+```js
+{
+  "a": 1,
+  "b": 2,
+  "c": 3
+}
+```
+
+### countByKey([kop]): Object\<Key,Integer\>
+
+> 统计数据中各个Key的个数。
+
+`kop: (data) => Key`，Key识别算子，默认为`Kop`。
+
+```js
+Canal.of([
+  ["a", 1],
+  ["a", 2],
+  ["b", 3]
+]).countByKey();
+```
+```js
+{
+  "a": 2,
+  "b": 1
+}
+```
+
 ## 通用中间转换
 
-Canal定义了一组中间转换操作，这些操作只会返回一个新的Canal实例，以便衔接后续的操作，而不会即时对操作进行计算，亦即所谓的惰性计算；由于真正的计算需要调用终结计算操作，下文均以`collect()`作为终结操作来说明数据转换的结果。
+Canal定义了一组中间转换操作，区别于终结操作，这些操作只会返回一个新的Canal实例，以便衔接后续的操作，而不会即时对操作进行计算，亦即所谓的惰性计算；由于触发真正的计算需要调用终结操作，下文均以`collect()`作为终结操作来说明数据转换的结果。
 
 ### cartesian(that)
 
@@ -1034,185 +1215,6 @@ Canal.of([
   [{"id":4,"sex":1,"grp":1,"sal":1894}, 6, 4047, 1894],
   [{"id":2,"sex":1,"grp":1,"sal":2153}, 6, 4047, 4047]
 ]
-```
-
-## 通用终结操作
-
-### collect(): Array\<Value\>
-
-> 收集Canal中的数据到一个数组中，并返回该数组。
-
-```js
-Canal.of([1, 2, 3]).collect();
-```
-```js
-[
-  1,
-  2,
-  3
-]
-```
-
-### count(): Integer
-
-> 计算并返回Canal中数据的个数。
-
-```js
-Canal.of([1, 2, 3]).count();
-```
-```js
-3
-```
-
-### countByValue([vop]): Map\<value,count\>
-
-> 收集各值与其个数的对应关系到一个映射对象中，并返回该对象。
-
-`vop: (data) => Value`，数据的Value识别算子，默认为：
-```js
-function(d) {
-  return d;
-}
-```
-
-```js
-Canal.of([1, 1, 2]).countByValue();
-```
-```js
-{
-  "1": 2,
-  "2": 1
-}
-```
-
-### fold(zero, folder): R
-
-> 对数据进行折叠，并返回折叠得到最终的值。
-
-`zero: R`，折叠的初始值；<br />
-`folder: (last, data) => R`，折叠算子。
-* `last: R`，上一次折叠的结果，初次折叠取值为`zero`；
-* `data: Value`，本次折叠所需要处理的数据；
-* `R`，折叠返回的数据，如果不返回（或返回`undefined`），则默认取last作为返回值。
-
-注：`R`与`Value`的类型可以不同。
-
-```js
-Canal.of([1, 2, 3])
-.fold(0, function(last, data) {
-  return last + data;
-});
-```
-```js
-6
-```
-
-### foreach(action)
-
-> 对每个数据执行特定的动作。
-
-`action: (data[,index]) => Void`，动作算子，对传入的数据进行特定的操作，但不需要返回任何值。
-
-```js
-Canal.of([1, 2, 3])
-.foreach(function(d){
-  console.log("This is " + d);
-});
-```
-```js
-This is 1
-This is 2
-This is 3
-```
-
-### head(): Option\<Value\>
-
-> 获取首个数据，如果存在则返回`Some<Value>`，否则返回`None`。
-
-```js
-Canal.of([1, 2, 3]).head().get();
-```
-```js
-1
-```
-
-### reduce(reducer): Option\<Value\>
-
-> 对数据进行归约，并返回归约结果，如果上游数据非空则返回`Some<Value>`，否则返回`None`。
-
-`reducer: (a, b) => c`，归约算子，将`a`与`b`归约为`c`。
-
-注：`a`、`b`和`c`的类型必须一致（如需不一致，请使用`fold`方法），且归约过程满足交换律与结合律。
-
-```js
-Canal.of([1, 2, 3, 4])
-.reduce(function(a, b){
-  return a * b;
-}).get();
-```
-```js
-24
-```
-
-### take(num): Array\<Value\>
-
-> 收集前`num`个数据到一个数组中，并返回该数组。
-
-`num: Integer`，需要收集的数据个数。
-
-```js
-Canal.of([1, 2, 3]).take(2);
-```
-```js
-[
-  1,
-  2
-]
-```
-
-## Pair终结操作
-
-### collectAsMap([kop[,vop]]): Object\<Key, Value\>
-
-> 将数据收集为一个`Map`对象。<br />
-> 注：本方法返回的结果中只会保留唯一的Key，即便上游Pair数据的Key存在重复。
-
-`kop: (data) => Key`，Key识别算子，默认为`Kop`；<br />
-`vop: (data) => Value`，Value识别算子，默认为`Vop`。
-
-```js
-Canal.of([
-  ["a", 1],
-  ["b", 2],
-  ["c", 3]
-]).collectAsMap();
-```
-```js
-{
-  "a": 1,
-  "b": 2,
-  "c": 3
-}
-```
-
-### countByKey([kop]): Object\<Key,Integer\>
-
-> 统计数据中各个Key的个数。
-
-`kop: (data) => Key`，Key识别算子，默认为`Kop`。
-
-```js
-Canal.of([
-  ["a", 1],
-  ["a", 2],
-  ["b", 3]
-]).countByKey();
-```
-```js
-{
-  "a": 2,
-  "b": 1
-}
 ```
 
 ## 杂项
