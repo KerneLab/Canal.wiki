@@ -135,6 +135,38 @@ a.collect();
 ]
 ```
 
+### Canal.on(cls[, func]): Void
+
+> 将Canal方法附加到目标类的`prototype`上，这样就可以通过该类的实例调用`func`方法来获取Canal实例。
+
+`cls: Class`，类；<br />
+`func: String`，调用的方法名，默认为"canal"。
+```js
+Canal.on(Array);
+[1, 2, 3].canal().count();
+```
+```js
+3
+```
+
+### Canal.off(cls[, func]): Void
+
+> 从目标类的`prototype`上解除Canal方法。
+```js
+Canal.on(Array);
+[1, 2, 3].canal().count();
+Canal.off(Array);
+try{
+    [1, 2, 3].canal().count();  // Exception occurs here
+}catch(e){
+    0
+}
+```
+```js
+3
+0
+```
+
 ## 通用终结操作
 
 Canal定义了一组终结操作，这些操作会对上游Canal的数据进行运算，并返回Array、Map等实际的值数据。
