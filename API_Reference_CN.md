@@ -137,16 +137,20 @@ a.collect();
 
 ### Canal.on(cls[, func]): Void
 
-> 将Canal方法附加到目标类的`prototype`上，这样就可以通过该类的实例调用`func`方法来获取Canal实例。
+> 将Canal方法附加到目标类的`prototype`上，然后通过该类的实例对象调用`func`方法，即可隐含地调用`Canal.of()`方法来获取Canal实例。
 
 `cls: Class`，类；<br />
 `func: String`，调用的方法名，默认为"canal"。
 ```js
 Canal.on(Array);
-[1, 2, 3].canal().count();
+[1, 2, 3, 4, 5].canal(1, 4).collect();  // 1,4将作为附加参数隐含地传递给Canal.of()方法
 ```
 ```js
-3
+[
+  2,
+  3,
+  4
+]
 ```
 
 ### Canal.off(cls[, func]): Void
@@ -218,6 +222,22 @@ Canal.of([1, 1, 2]).countByValue();
 }
 ```
 
+### first([pred]): Option\<Value\>
+
+> 获取首个满足条件的数据，如果存在则返回`Some<Value>`，否则返回`None`。
+
+`pred: (data) => Boolean`，筛选算子，返回`true`以表示数据满足条件，否则返回`false`，默认为`() => true`。
+
+```js
+Canal.of([1, 2, 3])
+.first(function(d) {
+  return d > 1;
+}).get();
+```
+```js
+2
+```
+
 ### fold(zero, folder): R
 
 > 对数据进行折叠，并返回折叠得到最终的值。
@@ -258,17 +278,6 @@ This is 2
 This is 3
 ```
 
-### head(): Option\<Value\>
-
-> 获取首个数据，如果存在则返回`Some<Value>`，否则返回`None`。
-
-```js
-Canal.of([1, 2, 3]).head().get();
-```
-```js
-1
-```
-
 ### reduce(reducer): Option\<Value\>
 
 > 对数据进行归约，并返回归约结果，如果上游数据非空则返回`Some<Value>`，否则返回`None`。
@@ -279,7 +288,7 @@ Canal.of([1, 2, 3]).head().get();
 
 ```js
 Canal.of([1, 2, 3, 4])
-.reduce(function(a, b){
+.reduce(function(a, b) {
   return a * b;
 }).get();
 ```
