@@ -226,7 +226,7 @@ Canal.of([1, 1, 2]).countByValue();
 
 > 获取首个满足条件的数据，如果存在则返回`Some<Value>`，否则返回`None`。
 
-`pred: (data) => Boolean`，筛选算子，返回`true`以表示数据满足条件，否则返回`false`，默认为`() => true`。
+`pred: (data[,index]) => Boolean`，筛选算子，返回`true`以表示`data`满足条件，否则返回`false`，默认为`() => true`。
 
 ```js
 Canal.of([1, 2, 3])
