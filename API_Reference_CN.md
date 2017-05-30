@@ -756,23 +756,6 @@ Canal.of([1, 2, 3])
 ]
 ```
 
-### toRows([vod])
-
-> 将数据转换为用数组表示的行数据。
-
-`vod: (data) => Value`，Value识别算子，默认返回数据本身。
-
-```js
-Canal.of([ 1, 2, 3 ]).toRows().collect();
-```
-```js
-[
-  [ 1 ],
-  [ 2 ],
-  [ 3 ]
-]
-```
-
 ### union(that)
 
 > 与另一个Canal实例取并集，将双方的数据都传输至下游。
@@ -791,6 +774,84 @@ Canal.of([1, 2, 3])
   3,
   1,
   2
+]
+```
+
+### window(item1[,item2,...])
+
+> 计算窗口函数。
+
+```js
+item: {
+  merger: (Array[Row]) => Value, 
+  part: [kop1[[,asc1][,kop2[,asc2]...], 
+  order: [kop1[[,asc1][,kop2[,asc2]...]
+}，窗口算子。
+```
+
+```js
+function sum(mapper)
+{
+  return function(rows, begin, end, current)
+  {
+    return Canal.of(rows, begin, end) //
+    .map(mapper) //
+    .reduce(function(a, b)
+    {
+      return a + b;
+    }).get();
+  };
+}
+```
+```js
+Canal.of([
+  {"id":1,"sex":1,"grp":0,"sal":3032},
+  {"id":2,"sex":1,"grp":1,"sal":2153},
+  {"id":3,"sex":2,"grp":0,"sal":2545},
+  {"id":4,"sex":1,"grp":1,"sal":1894}
+]).window(
+  Canal.item(sum(function(d){return d.id;}))
+    .partBy(function(d){return d.grp;})
+    .orderBy(function(d){return d.sex;})
+    .as("sum_id"),
+  Canal.item(sum(function(d){return d.sal;}))
+    .partBy(function(d){return d.grp;}, function(d){return d.sex;})
+    .as("sum_sal"),
+  Canal.item(sum(function(d){return d.sal;}))
+    .partBy(function(d){return d.grp;})
+    .orderBy(function(d){return d.sal;})
+    .between(null,0)
+    .as("sum_grp")
+).collect();
+```
+在ES6中可简化为：
+```js
+Canal.of([
+  {"id":1,"sex":1,"grp":0,"sal":3032},
+  {"id":2,"sex":1,"grp":1,"sal":2153},
+  {"id":3,"sex":2,"grp":0,"sal":2545},
+  {"id":4,"sex":1,"grp":1,"sal":1894}
+]).window(
+  Canal.item(sum(d=>d.id))
+    .partBy(d=>d.grp)
+    .orderBy(d=>d.sex)
+    .as("sum_id"),
+  Canal.item(sum(d=>d.sal))
+    .partBy(d=>d.grp, d=>d.sex)
+    .as("sum_sal"),
+  Canal.item(sum(d=>d.sal))
+    .partBy(d=>d.grp)
+    .orderBy(d=>d.sal)
+    .between(null,0)
+    .as("sum_grp")
+).collect();
+```
+```js
+[
+  [{"id":3,"sex":2,"grp":0,"sal":2545}, 4, 2545, 2545],
+  [{"id":1,"sex":1,"grp":0,"sal":3032}, 1, 3032, 5577],
+  [{"id":4,"sex":1,"grp":1,"sal":1894}, 6, 4047, 1894],
+  [{"id":2,"sex":1,"grp":1,"sal":2153}, 6, 4047, 4047]
 ]
 ```
 
@@ -1188,79 +1249,6 @@ Canal.of([
   3,
   5,
   7
-]
-```
-
-### window(item1[,item2,...])
-
-> 计算窗口函数。
-
-```js
-item: {
-  merger: (Array[Row]) => Value, 
-  part: [kop1[[,asc1][,kop2[,asc2]...], 
-  order: [kop1[[,asc1][,kop2[,asc2]...]
-}，窗口算子。
-```
-
-```js
-function sum(unpacker)
-{
-  return function(rows, begin, end, current)
-  {
-    return Canal.of(rows, begin, end) //
-    .unpack(unpacker) //
-    .reduce(function(a, b)
-    {
-      return a + b;
-    }).get();
-  };
-}
-```
-```js
-Canal.of([
-  {"id":1,"sex":1,"grp":0,"sal":3032},
-  {"id":2,"sex":1,"grp":1,"sal":2153},
-  {"id":3,"sex":2,"grp":0,"sal":2545},
-  {"id":4,"sex":1,"grp":1,"sal":1894}
-]).toRows().window(
-  Canal.item(sum(function(d){return d.id;}))
-    .partBy(function(d){return d.grp;})
-    .orderBy(function(d){return d.sex;}),
-  Canal.item(sum(function(d){return d.sal;}))
-    .partBy(function(d){return d.grp;},
-            function(d){return d.sex;}),
-  Canal.item(sum(function(d){return d.sal;}))
-    .partBy(function(d){return d.grp;})
-    .orderBy(function(d){return d.sal;})
-    .between(null,0)
-).collect();
-```
-在ES6中可简化为：
-```js
-Canal.of([
-  {"id":1,"sex":1,"grp":0,"sal":3032},
-  {"id":2,"sex":1,"grp":1,"sal":2153},
-  {"id":3,"sex":2,"grp":0,"sal":2545},
-  {"id":4,"sex":1,"grp":1,"sal":1894}
-]).toRows().window(
-  Canal.item(sum(d=>d.id))
-    .partBy(d=>d.grp)
-    .orderBy(d=>d.sex),
-  Canal.item(sum(d=>d.sal))
-    .partBy(d=>d.grp, d=>d.sex),
-  Canal.item(sum(d=>d.sal))
-    .partBy(d=>d.grp)
-    .orderBy(d=>d.sal)
-    .between(null, 0)
-).collect();
-```
-```js
-[
-  [{"id":3,"sex":2,"grp":0,"sal":2545}, 4, 2545, 2545],
-  [{"id":1,"sex":1,"grp":0,"sal":3032}, 1, 3032, 5577],
-  [{"id":4,"sex":1,"grp":1,"sal":1894}, 6, 4047, 1894],
-  [{"id":2,"sex":1,"grp":1,"sal":2153}, 6, 4047, 4047]
 ]
 ```
 
