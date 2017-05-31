@@ -784,6 +784,7 @@ Canal.of([1, 2, 3])
 ```js
 item: {
   merger: (Array[Row]) => Value, 
+  alias: String,
   part: [kop1[[,asc1][,kop2[,asc2]...], 
   order: [kop1[[,asc1][,kop2[,asc2]...]
 }，窗口算子。
