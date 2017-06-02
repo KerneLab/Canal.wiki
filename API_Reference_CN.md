@@ -793,7 +793,7 @@ item: {
 ```js
 function sum(mapper)
 {
-  return [function(rows, begin, end)
+  return function(rows, begin, end)
   {
     return Canal.of(rows, begin, end)
     .map(mapper)
@@ -801,7 +801,7 @@ function sum(mapper)
     {
       return a + b;
     }).get();
-  }];
+  };
 }
 ```
 ```js
