@@ -784,7 +784,7 @@ Canal.of([1, 2, 3])
 ```js
 item: {
   aggr: (partRows,winBegin,winEnd,lvlBegin,lvlEnd) => Value，聚合算子，对当前分层所在窗口中的数据进行聚合运算
-  expr: (aggRes,partRows,currentRow,winBegin,winEnd,lvlBegin,lvlEnd) => Value，表达算子，对当前分层中的某一行给出一个表达结果，可选，默认返回聚合结果
+  expr: (aggRes,partRows,curntPos,winBegin,winEnd,lvlBegin,lvlEnd) => Value，表达算子，对当前分层中的某一行给出一个表达结果，可选，默认返回聚合结果
   alias: String，该窗口项的结果别名
   part: [kop1[[,asc1][,kop2[,asc2]...]，分片依据
   order: [kop1[[,asc1][,kop2[,asc2]...]，排序依据，可选
