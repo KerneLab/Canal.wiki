@@ -784,7 +784,7 @@ Canal.of([1, 2, 3])
 ```js
 item: {
   aggr: (partRows,winBegin,winEnd,lvlBegin,lvlEnd) => Value，聚合算子，对当前分层所在窗口中的数据进行聚合运算
-  expr: (aggRes,partRows,curntPos,winBegin,winEnd,lvlBegin,lvlEnd) => Value，表达算子，对当前分层中的某一行给出一个表达结果，可选，默认返回聚合结果
+  expr: (curntPos,aggRes,partRows,winBegin,winEnd,lvlBegin,lvlEnd) => Value，表达算子，对当前分层中的某一行给出一个表达结果，可选，默认返回聚合结果
   alias: String，该窗口项的结果别名
   part: [kop1[[,asc1][,kop2[,asc2]...]，分片依据
   order: [kop1[[,asc1][,kop2[,asc2]...]，排序依据，可选
@@ -844,7 +844,7 @@ Canal.of([
     .as("sum_sal")
 ).collect();
 ```
-此外，Canal.wf中内置了部分常用的窗口函数，代码可进一步简化为：
+此外，Canal.wf中内置了部分常用的窗口函数，例如`Canal.wf.sum`，代码可进一步简化为：
 ```js
 Canal.of([
   {"id":"1","grp":"1","rnk":1,"sal":1000.00},
