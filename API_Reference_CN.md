@@ -783,8 +783,9 @@ Canal.of([1, 2, 3])
 
 ```js
 item: {
-  aggr: (partRows,winBegin,winEnd,lvlBegin,lvlEnd) => Value，聚合算子，对当前分层所在窗口中的数据进行聚合运算
-  expr: (curntPos,aggRes,partRows,winBegin,winEnd,lvlBegin,lvlEnd) => Value，表达算子，对当前分层中的某一行给出一个表达结果，可选，默认返回聚合结果
+  aggr: (partLevels) => aggRes，聚合算子，对整个分片中的各个层级进行聚合计算，每个分片仅计算一次，其中partLevels为[[Level1],[Level2],...]分片集合，默认返回undefined
+  updt: (aggRes,partRows,winBegin,winEnd,lvlBegin,lvlEnd) => updtRes，更新算子，对当前分层所在窗口中的数据进行计算，每个窗口计算一次，默认返回聚合结果
+  expr: (curntPos,updtRes,partRows,winBegin,winEnd,lvlBegin,lvlEnd) => Value，表达算子，对当前分层中的某一行给出一个表达结果，每一行计算一次，可选，默认返回更新结果
   alias: String，该窗口项的结果别名
   part: [kop1[[,asc1][,kop2[,asc2]...]，分片依据
   order: [kop1[[,asc1][,kop2[,asc2]...]，排序依据，可选
@@ -798,7 +799,7 @@ function sum(mapper)
 {
   return function(rows, begin, end)
   {
-    return Canal.of(rows, begin, end)
+    return Canal.of(agg, rows, begin, end)
     .map(mapper)
     .reduce(function(a, b)
     {
