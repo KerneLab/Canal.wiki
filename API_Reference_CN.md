@@ -1275,6 +1275,44 @@ Canal.of([
 
 ## 杂项
 
+### Canal.field(name[, alias]): (data) => Value
+
+> 根据字段的名称将其转换成一个字段的提取器，使之能从给定的`data`中返回字段`name`的值。
+
+`name: String`，字段名称，如果`name`是一个`function`，则直接使用其作为提取器；<br />
+`alias: String`，字段别名，可选。
+
+```js
+var f = Canal.field;
+var result = Canal.of([
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00}
+]).window(
+  Canal.wf.count(f("id"))  // 等价于d=>d["id"]
+    .partBy(function(d){return d.grp;})
+    .orderBy(function(d){return d.rnk;})
+    .as("count")
+).collect();
+```
+```js
+[
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00,"count":2},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00,"count":2},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00,"count":4},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00,"count":4},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00,"count":5},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00,"count":2},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00,"count":2},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00,"count":3}
+]
+```
+
 ### Canal.pairsOfMap(map): Array<[Key, Value]>
 
 > 将一个映射对象转换为由一系列Pair构成的数组。
