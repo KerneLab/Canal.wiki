@@ -797,9 +797,9 @@ item: {
 ```js
 function sum(mapper)
 {
-  return function(rows, begin, end)
+  return function(agg, rows, begin, end)
   {
-    return Canal.of(agg, rows, begin, end)
+    return Canal.of(rows, begin, end)
     .map(mapper)
     .reduce(function(a, b)
     {
