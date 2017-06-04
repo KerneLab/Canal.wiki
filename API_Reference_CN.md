@@ -1279,7 +1279,7 @@ Canal.of([
 
 > 根据字段的名称将其转换成一个字段的提取器，使之能从给定的`data`中返回字段`name`的值。
 
-`name: String`，字段名称，如果`name`是一个`function`，则直接使用其作为提取器；<br />
+`name: String`，字段名称，如果`name`是一个`function`，则直接用其作为提取器；<br />
 `alias: String`，字段别名，可选。
 
 ```js
