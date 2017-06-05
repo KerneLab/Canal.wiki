@@ -581,9 +581,45 @@ Canal.of([1, 2, 3]).reverse().collect();
 ]
 ```
 
+### select(fieldsMap|Array<field>|[field1[,field2,...]])
+
+> 从上游数据中选出若干个字段，并创建新的对象传递给下游，若未指定任何参数，则复制各个数据中的所有属性到对应的新对象中。
+
+`fieldsMap: Object`，字段的映射关系，键为映射后的字段别名，值为源数据中的字段名；<br />
+`field: String|Vop`，字段选择器，可以是`Vop`，也可以是字符串，表示从源数据中选取的字段名以及目标字段名，建议使用`Canal.field`方法创建。
+
+```js
+Canal.of([
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00}
+]).select("id",
+    f("grp"),
+    f("rnk","rank"),
+    f(function(d){return d.sal+1000;},"salplus")
+).collect();
+```
+```js
+[
+  {"id":"1","grp":"1","rank":1,"salplus":2000.00},
+  {"id":"2","grp":"1","rank":1,"salplus":2100.00},
+  {"id":"3","grp":"1","rank":2,"salplus":2200.00},
+  {"id":"4","grp":"1","rank":2,"salplus":2300.00},
+  {"id":"5","grp":"1","rank":3,"salplus":2400.00},
+  {"id":"6","grp":"2","rank":1,"salplus":2500.00},
+  {"id":"7","grp":"2","rank":1,"salplus":2600.00},
+  {"id":"8","grp":"2","rank":2,"salplus":2700.00}
+]
+```
+
 ### skip(num)
 
-> 跳过上游数据的前`num`个数据，并将剩余的数据传输至下游。
+> 跳过上游数据的前`num`个数据，并将剩余的数据传递至下游。
 
 `num: Integer`，跳过的数据个数。
 
