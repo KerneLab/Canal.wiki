@@ -581,42 +581,6 @@ Canal.of([1, 2, 3]).reverse().collect();
 ]
 ```
 
-### select(fieldsMap|Array<field>|[field1[,field2,...]])
-
-> 从上游数据中选出若干个字段，并创建新的对象传递给下游，若未指定任何参数，则复制各个数据中的所有属性到对应的新对象中。
-
-`fieldsMap: Object`，字段的映射关系，键为映射后的字段别名，值为源数据中的字段名；<br />
-`field: String|Vop`，字段选择器，可以是`Vop`，也可以是字符串，表示从源数据中选取的字段名以及目标字段名，建议使用`Canal.field`方法创建。
-
-```js
-Canal.of([
-  {"id":"1","grp":"1","rnk":1,"sal":1000.00},
-  {"id":"2","grp":"1","rnk":1,"sal":1100.00},
-  {"id":"3","grp":"1","rnk":2,"sal":1200.00},
-  {"id":"4","grp":"1","rnk":2,"sal":1300.00},
-  {"id":"5","grp":"1","rnk":3,"sal":1400.00},
-  {"id":"6","grp":"2","rnk":1,"sal":1500.00},
-  {"id":"7","grp":"2","rnk":1,"sal":1600.00},
-  {"id":"8","grp":"2","rnk":2,"sal":1700.00}
-]).select("id",
-    f("grp"),
-    f("rnk","rank"),
-    f(function(d){return d.sal+1000;},"salplus")
-).collect();
-```
-```js
-[
-  {"id":"1","grp":"1","rank":1,"salplus":2000.00},
-  {"id":"2","grp":"1","rank":1,"salplus":2100.00},
-  {"id":"3","grp":"1","rank":2,"salplus":2200.00},
-  {"id":"4","grp":"1","rank":2,"salplus":2300.00},
-  {"id":"5","grp":"1","rank":3,"salplus":2400.00},
-  {"id":"6","grp":"2","rank":1,"salplus":2500.00},
-  {"id":"7","grp":"2","rank":1,"salplus":2600.00},
-  {"id":"8","grp":"2","rank":2,"salplus":2700.00}
-]
-```
-
 ### skip(num)
 
 > 跳过上游数据的前`num`个数据，并将剩余的数据传递至下游。
@@ -810,106 +774,6 @@ Canal.of([1, 2, 3])
   3,
   1,
   2
-]
-```
-
-### window(item1[,item2,...])
-
-> 计算窗口函数。
-
-```js
-item: {
-  aggr: (partLevels) => aggRes，聚合算子，对整个分片中的各个层级进行聚合计算，每个分片仅计算一次，其中partLevels为[[Level1],[Level2],...]分片集合，默认返回undefined
-  updt: (aggRes,partRows,winBegin,winEnd,lvlBegin,lvlEnd) => updtRes，更新算子，对当前分层所在窗口中的数据进行计算，每个窗口计算一次，默认返回聚合结果
-  expr: (curntPos,updtRes,partRows,winBegin,winEnd,lvlBegin,lvlEnd) => Value，表达算子，对当前分层中的某一行给出一个表达结果，每一行计算一次，可选，默认返回更新结果
-  alias: String，该窗口项的结果别名
-  part: [kop1[[,asc1][,kop2[,asc2]...]，分片依据
-  order: [kop1[[,asc1][,kop2[,asc2]...]，排序依据，可选
-  scope: Array<Number>，窗口范围，可选，默认为整个分片
-  byRow: Boolean，窗口范围是否按行下标定义，false表示按排序依据第一列的值范围定义，默认为true
-}，窗口项。
-```
-
-```js
-function sum(mapper)
-{
-  return function(agg, rows, begin, end)
-  {
-    return Canal.of(rows, begin, end)
-    .map(mapper)
-    .reduce(function(a, b)
-    {
-      return a + b;
-    }).get();
-  };
-}
-```
-```js
-Canal.of([
-  {"id":"1","grp":"1","rnk":1,"sal":1000.00},
-  {"id":"2","grp":"1","rnk":1,"sal":1100.00},
-  {"id":"3","grp":"1","rnk":2,"sal":1200.00},
-  {"id":"4","grp":"1","rnk":2,"sal":1300.00},
-  {"id":"5","grp":"1","rnk":3,"sal":1400.00},
-  {"id":"6","grp":"2","rnk":1,"sal":1500.00},
-  {"id":"7","grp":"2","rnk":1,"sal":1600.00},
-  {"id":"8","grp":"2","rnk":2,"sal":1700.00}
-]).window(
-  Canal.item(sum(function(d){return d.sal;}))
-    .partBy(function(d){return d.grp;})
-    .orderBy(function(d){return d.rnk;})
-    .rows().between(-1, 1)
-    .as("sum_sal")
-).collect();
-```
-在ES6中可简化为：
-```js
-Canal.of([
-  {"id":"1","grp":"1","rnk":1,"sal":1000.00},
-  {"id":"2","grp":"1","rnk":1,"sal":1100.00},
-  {"id":"3","grp":"1","rnk":2,"sal":1200.00},
-  {"id":"4","grp":"1","rnk":2,"sal":1300.00},
-  {"id":"5","grp":"1","rnk":3,"sal":1400.00},
-  {"id":"6","grp":"2","rnk":1,"sal":1500.00},
-  {"id":"7","grp":"2","rnk":1,"sal":1600.00},
-  {"id":"8","grp":"2","rnk":2,"sal":1700.00}
-]).window(
-  Canal.item(sum(d=>d.sal))
-    .partBy(d=>d.grp)
-    .orderBy(d=>d.rnk)
-    .rows().between(-1, 1)
-    .as("sum_sal")
-).collect();
-```
-此外，Canal.wf中内置了部分常用的窗口函数，例如`Canal.wf.sum`，代码可进一步简化为：
-```js
-Canal.of([
-  {"id":"1","grp":"1","rnk":1,"sal":1000.00},
-  {"id":"2","grp":"1","rnk":1,"sal":1100.00},
-  {"id":"3","grp":"1","rnk":2,"sal":1200.00},
-  {"id":"4","grp":"1","rnk":2,"sal":1300.00},
-  {"id":"5","grp":"1","rnk":3,"sal":1400.00},
-  {"id":"6","grp":"2","rnk":1,"sal":1500.00},
-  {"id":"7","grp":"2","rnk":1,"sal":1600.00},
-  {"id":"8","grp":"2","rnk":2,"sal":1700.00}
-]).window(
-  Canal.wf.sum(d=>d.sal)
-    .partBy(d=>d.grp)
-    .orderBy(d=>d.rnk)
-    .rows().between(-1, 1)
-    .as("sum_sal")
-).collect();
-```
-```js
-[
-  {"id":"1","grp":"1","rnk":1,"sal":1000.00,"sum_sal":2100.00},
-  {"id":"2","grp":"1","rnk":1,"sal":1100.00,"sum_sal":3300.00},
-  {"id":"3","grp":"1","rnk":2,"sal":1200.00,"sum_sal":3600.00},
-  {"id":"4","grp":"1","rnk":2,"sal":1300.00,"sum_sal":3900.00},
-  {"id":"5","grp":"1","rnk":3,"sal":1400.00,"sum_sal":2700.00},
-  {"id":"6","grp":"2","rnk":1,"sal":1500.00,"sum_sal":3100.00},
-  {"id":"7","grp":"2","rnk":1,"sal":1600.00,"sum_sal":4800.00},
-  {"id":"8","grp":"2","rnk":2,"sal":1700.00,"sum_sal":3300.00}
 ]
 ```
 
@@ -1307,6 +1171,146 @@ Canal.of([
   3,
   5,
   7
+]
+```
+
+## 对象中间操作
+
+这些操作假设上游提供的是对象型数据。
+
+### select(fieldsMap|Array<field>|[field1[,field2,...]])
+
+> 从上游数据中选出若干个字段，并创建新的对象传递给下游，若未指定任何参数，则复制各个数据中的所有属性到对应的新对象中。
+
+`fieldsMap: Object`，字段的映射关系，键为映射后的字段别名，值为源数据中的字段名；<br />
+`field: String|Vop`，字段选择器，可以是`Vop`，也可以是字符串，表示从源数据中选取的字段名以及目标字段名，建议使用`Canal.field`方法创建。
+
+```js
+Canal.of([
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00}
+]).select("id",
+    f("grp"),
+    f("rnk","rank"),
+    f(function(d){return d.sal+1000;},"salplus")
+).collect();
+```
+```js
+[
+  {"id":"1","grp":"1","rank":1,"salplus":2000.00},
+  {"id":"2","grp":"1","rank":1,"salplus":2100.00},
+  {"id":"3","grp":"1","rank":2,"salplus":2200.00},
+  {"id":"4","grp":"1","rank":2,"salplus":2300.00},
+  {"id":"5","grp":"1","rank":3,"salplus":2400.00},
+  {"id":"6","grp":"2","rank":1,"salplus":2500.00},
+  {"id":"7","grp":"2","rank":1,"salplus":2600.00},
+  {"id":"8","grp":"2","rank":2,"salplus":2700.00}
+]
+```
+
+### window(item1[,item2,...])
+
+> 计算窗口函数。
+
+```js
+item: {
+  aggr: (partLevels) => aggRes，聚合算子，对整个分片中的各个层级进行聚合计算，每个分片仅计算一次，其中partLevels为[[Level1],[Level2],...]分片集合，默认返回undefined
+  updt: (aggRes,partRows,winBegin,winEnd,lvlBegin,lvlEnd) => updtRes，更新算子，对当前分层所在窗口中的数据进行计算，每个窗口计算一次，默认返回聚合结果
+  expr: (curntPos,updtRes,partRows,winBegin,winEnd,lvlBegin,lvlEnd) => Value，表达算子，对当前分层中的某一行给出一个表达结果，每一行计算一次，可选，默认返回更新结果
+  alias: String，该窗口项的结果别名
+  part: [kop1[[,asc1][,kop2[,asc2]...]，分片依据
+  order: [kop1[[,asc1][,kop2[,asc2]...]，排序依据，可选
+  scope: Array<Number>，窗口范围，可选，默认为整个分片
+  byRow: Boolean，窗口范围是否按行下标定义，false表示按排序依据第一列的值范围定义，默认为true
+}，窗口项。
+```
+
+```js
+function sum(mapper)
+{
+  return function(agg, rows, begin, end)
+  {
+    return Canal.of(rows, begin, end)
+    .map(mapper)
+    .reduce(function(a, b)
+    {
+      return a + b;
+    }).get();
+  };
+}
+```
+```js
+Canal.of([
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00}
+]).window(
+  Canal.item(sum(function(d){return d.sal;}))
+    .partBy(function(d){return d.grp;})
+    .orderBy(function(d){return d.rnk;})
+    .rows().between(-1, 1)
+    .as("sum_sal")
+).collect();
+```
+在ES6中可简化为：
+```js
+Canal.of([
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00}
+]).window(
+  Canal.item(sum(d=>d.sal))
+    .partBy(d=>d.grp)
+    .orderBy(d=>d.rnk)
+    .rows().between(-1, 1)
+    .as("sum_sal")
+).collect();
+```
+此外，Canal.wf中内置了部分常用的窗口函数，例如`Canal.wf.sum`，代码可进一步简化为：
+```js
+Canal.of([
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00}
+]).window(
+  Canal.wf.sum(d=>d.sal)
+    .partBy(d=>d.grp)
+    .orderBy(d=>d.rnk)
+    .rows().between(-1, 1)
+    .as("sum_sal")
+).collect();
+```
+```js
+[
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00,"sum_sal":2100.00},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00,"sum_sal":3300.00},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00,"sum_sal":3600.00},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00,"sum_sal":3900.00},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00,"sum_sal":2700.00},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00,"sum_sal":3100.00},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00,"sum_sal":4800.00},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00,"sum_sal":3300.00}
 ]
 ```
 
