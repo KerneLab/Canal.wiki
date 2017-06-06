@@ -1178,7 +1178,7 @@ Canal.of([
 
 这些操作假设上游提供的是对象型数据。
 
-### select(fieldsMap|Array<field>|[field1[,field2,...]])
+### select(fieldsMap | Array<field> | [field1[,field2,...]])
 
 > 从上游数据中选出若干个字段，并创建新的对象传递给下游，若未指定任何参数，则复制各个数据中的所有属性到对应的新对象中。
 
