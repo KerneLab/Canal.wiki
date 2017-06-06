@@ -1196,9 +1196,9 @@ Canal.of([
   {"id":"7","grp":"2","rnk":1,"sal":1600.00},
   {"id":"8","grp":"2","rnk":2,"sal":1700.00}
 ]).select("id",
-    f("grp"),
-    f("rnk","rank"),
-    f(function(d){return d.sal+1000;},"salplus")
+          f("grp"),
+          f("rnk", "rank"),
+          f(function(d){return d.sal+1000;}, "salplus")
 ).collect();
 ```
 ```js
