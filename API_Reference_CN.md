@@ -1183,7 +1183,7 @@ Canal.of([
 > 从上游数据中选出若干个字段，并创建新的对象传递给下游，若未指定任何参数，则复制各个数据中的所有属性到对应的新对象中。
 
 `fieldsMap: Object`，字段的映射关系，键为映射后的字段别名，值为源数据中的字段名；<br />
-`field: String|Vop`，字段选择器，可以是`Vop`，也可以是字符串，表示从源数据中选取的字段名以及目标字段名，建议使用`Canal.field`方法创建。
+`field: String|Vop`，字段选择器，可以是`Vop`，也可以是字符串，表示从源数据中选取的字段名以及目标字段名，建议使用[Canal.field](#canalfieldname-alias-data--value)方法创建。
 
 ```js
 Canal.of([
