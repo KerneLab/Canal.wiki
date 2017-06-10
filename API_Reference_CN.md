@@ -1282,7 +1282,7 @@ Canal.of([
     .as("sum_sal")
 ).collect();
 ```
-此外，Canal.wf中内置了部分常用的窗口函数，例如`Canal.wf.sum`，可免去对`sum`函数的额外定义，并将代码进一步简化为：
+此外，[Canal.wf](#%E7%AA%97%E5%8F%A3%E5%87%BD%E6%95%B0)中内置了部分常用的窗口函数，例如`Canal.wf.sum`，可免去对`sum`函数的额外定义，并将代码进一步简化为：
 ```js
 Canal.of([
   {"id":"1","grp":"1","rnk":1,"sal":1000.00},
