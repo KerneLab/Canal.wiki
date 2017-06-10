@@ -1314,6 +1314,47 @@ Canal.of([
 ]
 ```
 
+## 窗口函数
+
+Canal.wf中定义了常用的窗口函数，一般调用形式为：<br />
+`Canal.wf.FUNC().partBy(FIELD,...).orderBy(FIELD,...).rows().between([PRCD,FOLW]).as(ALIAS)`
+
+### Canal.wf.count(vop[,distinct[,cmp]])
+
+> 计算窗口中元素的个数。
+
+### Canal.wf.dense_rank()
+
+> 计算各行的密集等级。
+
+### Canal.wf.max(vop)
+
+> 计算最大元素。
+
+### Canal.wf.min(vop)
+
+> 计算最小元素。
+
+### Canal.wf.ntile(num)
+
+> 根据`num`分组数量计算各行所属组别。
+
+### Canal.wf.percent_rank()
+
+> 计算各行的百分比等级。
+
+### Canal.wf.rank()
+
+> 计算各行的等级。
+
+### Canal.wf.row_number()
+
+> 计算各行的行号。
+
+### Canal.wf.sum(vop)
+
+> 计算窗口中元素的和。
+
 ## 杂项
 
 ### Canal.field(name[, alias]): (data) => Value
