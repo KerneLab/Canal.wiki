@@ -1317,7 +1317,7 @@ Canal.of([
 ## 窗口函数
 
 Canal.wf中定义了常用的窗口函数，一般调用形式为：<br />
-`Canal.wf.FUNC().partBy(FIELD,...).orderBy(FIELD,...).rows().between([PRCD,FOLW]).as(ALIAS)`
+`Canal.wf.FUNC(...).partBy(FIELD,...).orderBy(FIELD,...).rows().between(PRCD,FOLW).as(ALIAS)`
 
 ### Canal.wf.count(vop[,distinct[,cmp]])
 
