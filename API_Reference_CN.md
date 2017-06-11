@@ -1362,7 +1362,7 @@ Canal.wf.count(f("id"))
 
 ### Canal.wf.dense_rank()
 
-> 计算各行的密集等级。
+> 计算各行的密集等级，不允许在窗口中指定`between`。
 
 ```js
 Canal.of([
@@ -1397,7 +1397,7 @@ Canal.wf.dense_rank()
 
 ### Canal.wf.max(vop[, cmp])
 
-> 计算最大元素。
+> 计算窗口中的最大元素。
 
 `vop: (data) => Value`，Value识别算子；<br />
 `cmp: (a, b) => Number`，比较算子。
@@ -1436,7 +1436,7 @@ Canal.wf.max(function(d){return d.sal;})
 
 ### Canal.wf.min(vop[, cmp])
 
-> 计算最小元素。
+> 计算窗口中的最小元素。
 
 `vop: (data) => Value`，Value识别算子；<br />
 `cmp: (a, b) => Number`，比较算子。
@@ -1475,7 +1475,7 @@ Canal.wf.min(function(d){return d.sal;})
 
 ### Canal.wf.ntile(num)
 
-> 根据`num`分组数量计算各行所属组别。
+> 根据`num`分组数量计算各行所属组别，不允许在窗口中指定`between`。
 
 `num: Integer`，分组总数。
 
@@ -1512,7 +1512,7 @@ Canal.wf.ntile(4)
 
 ### Canal.wf.percent_rank()
 
-> 计算各行的百分比等级。
+> 计算各行的百分比等级，不允许在窗口中指定`between`。
 
 ```js
 Canal.of([
@@ -1547,7 +1547,7 @@ Canal.wf.percent_rank()
 
 ### Canal.wf.rank()
 
-> 计算各行的等级。
+> 计算各行的等级，不允许在窗口中指定`between`。
 
 ```js
 Canal.of([
@@ -1582,7 +1582,7 @@ Canal.wf.rank()
 
 ### Canal.wf.row_number()
 
-> 计算各行的行号。
+> 计算各行的行号，不允许在窗口中指定`between`。
 
 ```js
 Canal.of([
@@ -1617,7 +1617,7 @@ Canal.wf.row_number()
 
 ### Canal.wf.sum(vop)
 
-> 计算窗口中元素的和。
+> 计算窗口中的元素之和。
 
 `vop: (data) => Value`，Value识别算子。
 
