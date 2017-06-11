@@ -1324,8 +1324,10 @@ Canal.wf中定义了常用的窗口函数，一般调用形式为：<br />
 > 计算窗口中元素的个数。
 
 `vop: (data) => Value`，Value识别算子；<br />
-`distinct: Boolean`，`true`表示计算不重复的元素个数，默认为`false`，注：取值`true`则不允许在窗口中指定`orderBy`；<br />
+`distinct: Boolean`，`true`表示计算不重复的元素个数，默认为`false`；<br />
 `cmp: (a, b) => Number`，比较算子。
+
+> 注：`distinct`取值`true`则不允许在窗口中指定`orderBy`和`between`。
 
 ```js
 Canal.of([
@@ -1454,6 +1456,7 @@ Canal.of([
 Canal.wf.min(function(d){return d.sal;})
   .partBy(function(d){return d.grp;})
   .orderBy(function(d){return d.rnk;})
+  .rows().between(-1,0)
   .as("min_sal")
 ).collect();
 ```
@@ -1461,12 +1464,12 @@ Canal.wf.min(function(d){return d.sal;})
 [
   {"id":"1","grp":"1","rnk":1,"sal":1000.00,"min_sal":1000.00},
   {"id":"2","grp":"1","rnk":1,"sal":1100.00,"min_sal":1000.00},
-  {"id":"3","grp":"1","rnk":2,"sal":1200.00,"min_sal":1000.00},
-  {"id":"4","grp":"1","rnk":2,"sal":1300.00,"min_sal":1000.00},
-  {"id":"5","grp":"1","rnk":3,"sal":1400.00,"min_sal":1000.00},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00,"min_sal":1100.00},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00,"min_sal":1200.00},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00,"min_sal":1300.00},
   {"id":"6","grp":"2","rnk":1,"sal":1500.00,"min_sal":1500.00},
   {"id":"7","grp":"2","rnk":1,"sal":1600.00,"min_sal":1500.00},
-  {"id":"8","grp":"2","rnk":2,"sal":1700.00,"min_sal":1500.00}
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00,"min_sal":1600.00}
 ]
 ```
 
