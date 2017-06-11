@@ -1323,37 +1323,332 @@ Canal.wf中定义了常用的窗口函数，一般调用形式为：<br />
 
 > 计算窗口中元素的个数。
 
+`vop: (data) => Value`，Value识别算子；<br />
+`distinct: Boolean`，`true`表示计算不重复的元素个数，默认为`false`，注：取值`true`则不允许在窗口中指定`orderBy`；<br />
+`cmp: (a, b) => Number`，比较算子。
+
+```js
+Canal.of([
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00}
+]).select()
+.window(
+Canal.wf.count(f("id"))
+  .partBy(function(d){return d.grp;})
+  .orderBy(function(d){return d.rnk;})
+  .as("count")
+).collect();
+```
+```js
+[
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00,"count":2},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00,"count":2},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00,"count":4},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00,"count":4},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00,"count":5},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00,"count":2},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00,"count":2},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00,"count":3}
+]
+```
+
 ### Canal.wf.dense_rank()
 
 > 计算各行的密集等级。
 
-### Canal.wf.max(vop)
+```js
+Canal.of([
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00}
+]).select()
+.window(
+Canal.wf.dense_rank()
+  .partBy(function(d){return d.grp;})
+  .orderBy(function(d){return d.rnk;})
+  .as("rank")
+).collect();
+```
+```js
+[
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00,"rank":1},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00,"rank":1},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00,"rank":2},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00,"rank":2},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00,"rank":3},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00,"rank":1},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00,"rank":1},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00,"rank":2}
+]
+```
+
+### Canal.wf.max(vop[, cmp])
 
 > 计算最大元素。
 
-### Canal.wf.min(vop)
+`vop: (data) => Value`，Value识别算子；<br />
+`cmp: (a, b) => Number`，比较算子。
+
+```js
+Canal.of([
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00}
+]).select()
+.window(
+Canal.wf.max(function(d){return d.sal;})
+  .partBy(function(d){return d.grp;})
+  .orderBy(function(d){return d.rnk;})
+  .rows().between(0,1)
+  .as("max_sal")
+).collect();
+```
+```js
+[
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00,"max_sal":1100.00},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00,"max_sal":1200.00},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00,"max_sal":1300.00},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00,"max_sal":1400.00},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00,"max_sal":1400.00},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00,"max_sal":1600.00},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00,"max_sal":1700.00},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00,"max_sal":1700.00}
+]
+```
+
+### Canal.wf.min(vop[, cmp])
 
 > 计算最小元素。
+
+`vop: (data) => Value`，Value识别算子；<br />
+`cmp: (a, b) => Number`，比较算子。
+
+```js
+Canal.of([
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00}
+]).select()
+.window(
+Canal.wf.min(function(d){return d.sal;})
+  .partBy(function(d){return d.grp;})
+  .orderBy(function(d){return d.rnk;})
+  .as("min_sal")
+).collect();
+```
+```js
+[
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00,"min_sal":1000.00},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00,"min_sal":1000.00},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00,"min_sal":1000.00},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00,"min_sal":1000.00},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00,"min_sal":1000.00},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00,"min_sal":1500.00},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00,"min_sal":1500.00},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00,"min_sal":1500.00}
+]
+```
 
 ### Canal.wf.ntile(num)
 
 > 根据`num`分组数量计算各行所属组别。
 
+`num: Integer`，分组总数。
+
+```js
+Canal.of([
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00}
+]).select()
+.window(
+Canal.wf.ntile(4)
+  .partBy(function(d){return d.grp;})
+  .orderBy(function(d){return d.rnk;})
+  .as("ntle")
+).collect();
+```
+```js
+[
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00,"ntle":1},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00,"ntle":1},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00,"ntle":2},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00,"ntle":3},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00,"ntle":4},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00,"ntle":1},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00,"ntle":2},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00,"ntle":3}
+]
+```
+
 ### Canal.wf.percent_rank()
 
 > 计算各行的百分比等级。
+
+```js
+Canal.of([
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00}
+]).select()
+.window(
+Canal.wf.percent_rank()
+  .partBy(function(d){return d.grp;})
+  .orderBy(function(d){return d.rnk;})
+  .as("pct_rnk")
+).collect();
+```
+```js
+[
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00,"pct_rnk":0},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00,"pct_rnk":0},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00,"pct_rnk":0.5},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00,"pct_rnk":0.5},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00,"pct_rnk":1},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00,"pct_rnk":0},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00,"pct_rnk":0},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00,"pct_rnk":1}
+]
+```
 
 ### Canal.wf.rank()
 
 > 计算各行的等级。
 
+```js
+Canal.of([
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00}
+]).select()
+.window(
+Canal.wf.rank()
+  .partBy(function(d){return d.grp;})
+  .orderBy(function(d){return d.rnk;})
+  .as("rank")
+).collect();
+```
+```js
+[
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00,"rank":1},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00,"rank":1},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00,"rank":3},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00,"rank":3},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00,"rank":5},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00,"rank":1},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00,"rank":1},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00,"rank":3}
+]
+```
+
 ### Canal.wf.row_number()
 
 > 计算各行的行号。
 
+```js
+Canal.of([
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00}
+]).select()
+.window(
+Canal.wf.row_number()
+  .partBy(function(d){return d.grp;})
+  .orderBy(function(d){return d.rnk;})
+  .as("row_num")
+).collect();
+```
+```js
+[
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00,"row_num":1},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00,"row_num":2},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00,"row_num":3},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00,"row_num":4},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00,"row_num":5},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00,"row_num":1},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00,"row_num":2},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00,"row_num":3}
+]
+```
+
 ### Canal.wf.sum(vop)
 
 > 计算窗口中元素的和。
+
+`vop: (data) => Value`，Value识别算子。
+
+```js
+Canal.of([
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00}
+]).select()
+.window(
+Canal.wf.sum(function(d){return d.sal;})
+  .partBy(function(d){return d.grp;})
+  .orderBy(function(d){return d.rnk;})
+  .rows().between(-1, 1)
+  .as("sum_sal")
+).collect();
+```
+```js
+[
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00,"sum_sal":2100.00},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00,"sum_sal":3300.00},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00,"sum_sal":3600.00},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00,"sum_sal":3900.00},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00,"sum_sal":2700.00},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00,"sum_sal":3100.00},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00,"sum_sal":4800.00},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00,"sum_sal":3300.00}
+]
+```
 
 ## 杂项
 
