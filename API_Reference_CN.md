@@ -1395,6 +1395,82 @@ Canal.wf.dense_rank()
 ]
 ```
 
+### Canal.wf.lag(vop[, offset])
+
+> 计算当前行之前`offset`行的值，必须指定`orderBy`，但不能指定`between`。
+
+`vop: (data) => Value`，Value识别算子；<br />
+`offset: Integer`，偏移量，最小为0，默认为1。
+
+```js
+Canal.of([
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00}
+]).select()
+.window(
+Canal.wf.lag(function(d){return d.sal;}, 2)
+  .partBy(function(d){return d.grp;})
+  .orderBy(function(d){return d.rnk;})
+  .as("lg")
+).collect();
+```
+```js
+[
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00,"lg":undefined},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00,"lg":undefined},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00,"lg":1000.00},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00,"lg":1100.00},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00,"lg":1200.00},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00,"lg":undefined},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00,"lg":undefined},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00,"lg":1500.00}
+]
+```
+
+### Canal.wf.lead(vop[, offset])
+
+> 计算当前行之后`offset`行的值，必须指定`orderBy`，但不能指定`between`。
+
+`vop: (data) => Value`，Value识别算子；<br />
+`offset: Integer`，偏移量，最小为0，默认为1。
+
+```js
+Canal.of([
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00}
+]).select()
+.window(
+Canal.wf.lead(function(d){return d.sal;}, 2)
+  .partBy(function(d){return d.grp;})
+  .orderBy(function(d){return d.rnk;})
+  .as("ld")
+).collect();
+```
+```js
+[
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00,"ld":1200.00},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00,"ld":1300.00},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00,"ld":1400.00},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00,"ld":undefined},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00,"ld":undefined},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00,"ld":1700.00},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00,"ld":undefined},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00,"ld":undefined}
+]
+```
+
 ### Canal.wf.max(vop[, cmp])
 
 > 计算窗口中的最大元素。
