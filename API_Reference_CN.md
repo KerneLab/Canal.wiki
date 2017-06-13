@@ -1360,9 +1360,44 @@ Canal.wf.count(f("id"))
 ]
 ```
 
+### Canal.wf.cume_dist()
+
+> 计算各行的累计分布，必须指定`orderBy`，但不能指定`between`。
+
+```js
+Canal.of([
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00}
+]).select()
+.window(
+Canal.wf.cume_dist()
+  .partBy(function(d){return d.grp;})
+  .orderBy(function(d){return d.rnk;})
+  .as("cum_dst")
+).collect();
+```
+```js
+[
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00,"cum_dst":0.4},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00,"cum_dst":0.4},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00,"cum_dst":0.8},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00,"cum_dst":0.8},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00,"cum_dst":1.0},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00,"cum_dst":2/3},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00,"cum_dst":2/3},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00,"cum_dst":1.0}
+]
+```
+
 ### Canal.wf.dense_rank()
 
-> 计算各行的密集等级，不允许在窗口中指定`between`。
+> 计算各行的密集等级，必须指定`orderBy`，但不能指定`between`。
 
 ```js
 Canal.of([
@@ -1553,7 +1588,7 @@ Canal.wf.min(function(d){return d.sal;})
 
 ### Canal.wf.ntile(num)
 
-> 根据`num`分组数量计算各行所属组别，不允许在窗口中指定`between`。
+> 根据`num`分组数量计算各行所属组别，必须指定`orderBy`，但不能指定`between`。
 
 `num: Integer`，分组总数。
 
@@ -1590,7 +1625,7 @@ Canal.wf.ntile(4)
 
 ### Canal.wf.percent_rank()
 
-> 计算各行的百分比等级，不允许在窗口中指定`between`。
+> 计算各行的百分比等级，必须指定`orderBy`，但不能指定`between`。
 
 ```js
 Canal.of([
@@ -1625,7 +1660,7 @@ Canal.wf.percent_rank()
 
 ### Canal.wf.rank()
 
-> 计算各行的等级，不允许在窗口中指定`between`。
+> 计算各行的等级，必须指定`orderBy`，但不能指定`between`。
 
 ```js
 Canal.of([
@@ -1660,7 +1695,7 @@ Canal.wf.rank()
 
 ### Canal.wf.row_number()
 
-> 计算各行的行号，不允许在窗口中指定`between`。
+> 计算各行的行号，必须指定`orderBy`，但不能指定`between`。
 
 ```js
 Canal.of([
