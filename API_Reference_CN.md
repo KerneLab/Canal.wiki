@@ -453,19 +453,23 @@ Canal.of([1, 2, 3])
 > 将数据根据Key进行分组，具有相同Key的数据将归集到同一个数组中，形如`[Key, Array<Value>]`。
 
 `kop: (data) => Key`，Key的识别算子，默认为`Kop`；<br />
-`vop: (data) => Value`，Value的识别算子，默认为`Vop`。
+`vop: (data) => Value`，Value的识别算子，默认为`(data) => data`。
 
 ```js
 Canal.of([
-  [0, 1],
-  [1, 2],
-  [0, 3]
-]).groupBy().collect();
+  2,
+  3,
+  4
+])
+.groupBy(function(d){
+  return d % 2;
+})
+.collect();
 ```
 ```js
 [
-  ["0", [1, 3]],
-  ["1", [2]]
+  ["0", [2, 4]],
+  ["1", [3]]
 ]
 ```
 
@@ -884,6 +888,29 @@ Canal.of([
 ]
 ```
 
+### groupByKey([kop[,vop]])
+
+> 将数据根据Key进行分组，具有相同Key的数据将归集到同一个数组中，形如`[Key, Array<Value>]`。
+
+`kop: (data) => Key`，Key的识别算子，默认为`Kop`；<br />
+`vop: (data) => Value`，Value的识别算子，默认为`Vop`。
+
+```js
+Canal.of([
+  [0, 1],
+  [1, 2],
+  [0, 3]
+])
+.groupByKey()
+.collect();
+```
+```js
+[
+  ["0", [1, 3]],
+  ["1", [2]]
+]
+```
+
 ### join(that[,keyL[,keyR[,valL[,valR]]]])
 
 > 与另一个Canal实例做相等内连接，join的结果形如`[Key, [ValueL, ValueR]]`。
@@ -998,7 +1025,7 @@ Canal.of([
 
 ### mapValues(mapper[,vop[,kop]])
 
-> 将Pair的值进行映射，通常用于处理`groupBy()`后的数据。
+> 将Pair的值进行映射，通常用于处理`group`后的数据。
 
 `mapper: (data[,key]) => Value`，将Pair的值转换为Value。
 * `data`，Pair中的Value；
@@ -1012,7 +1039,8 @@ Canal.of([
   ["a", 1],
   ["a", 2],
   ["b", 3]
-]).groupBy()
+])
+.groupByKey()
 .mapValues(function(arr){
   var sum = 0;
   for(i in arr) {
