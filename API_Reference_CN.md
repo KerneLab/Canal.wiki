@@ -1458,6 +1458,48 @@ Canal.wf.dense_rank()
 ]
 ```
 
+### Canal.wf.fold(init, folder)
+
+> 对窗口中的数据进行折叠。
+
+`init: () => Value`，各个窗口的折叠初始值；<br />
+`folder: (last, data) => R`，折叠算子。
+
+```js
+Canal.of([
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00}
+]).select()
+.window(
+Canal.wf.fold(function(){return [];},
+              function(last,data){
+                last.push(data.sal);
+                return last;}
+             )
+  .partBy(function(d){return d.grp;})
+  .orderBy(function(d){return d.rnk;})
+  .as("fold_sal")
+).collect();
+```
+```js
+[
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00,"fold_sal":[1000.00,1100.00]},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00,"fold_sal":[1000.00,1100.00]},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00,"fold_sal":[1000.00,1100.00,1200.00,1300.00]},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00,"fold_sal":[1000.00,1100.00,1200.00,1300.00]},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00,"fold_sal":[1000.00,1100.00,1200.00,1300.00,1400.00]},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00,"fold_sal":[1500.00,1600.00]},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00,"fold_sal":[1500.00,1600.00]},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00,"fold_sal":[1500.00,1600.00,1700.00]}
+]
+```
+
 ### Canal.wf.lag(vop[, offset[, default]])
 
 > 计算当前行之前`offset`行的值，必须指定`orderBy`，但不能指定`between`。
