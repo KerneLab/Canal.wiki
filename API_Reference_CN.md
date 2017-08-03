@@ -1458,12 +1458,13 @@ Canal.wf.dense_rank()
 ]
 ```
 
-### Canal.wf.fold(init, folder)
+### Canal.wf.fold(init, folder[, vop])
 
 > 对窗口中的数据进行折叠。
 
 `init: () => Value`，各个窗口的折叠初始值；<br />
-`folder: (last, data) => R`，折叠算子。
+`folder: (last, data) => R`，折叠算子，其中data为`vop`所识别的Value；<br />
+`vop: (data) => Value`，Value识别算子，默认为`(data) => data`。
 
 ```js
 Canal.of([
