@@ -422,11 +422,11 @@ Canal.of([ 1, 2, 3 ])
 ]
 ```
 
-### flatMap(mapper)
+### flatMap([mapper])
 
 > 将单个数据映射为一个列表进入下游。
 
-`mapper: (data[,index]) => Array`
+`mapper: (data[,index]) => Array`，默认为`(data) => data`
 * `data`，数据本身；
 * `index`，数据的序号（从0开始计）；
 * `Array`，转换后的数据列表。
@@ -908,6 +908,35 @@ Canal.of([
 [
   ["0", [1, 3]],
   ["1", [2]]
+]
+```
+
+### having(pred[, vop[, kop]])
+
+> 根据`Value`对数据进行筛选。
+
+`pred: (Value[,Key]) => Boolean`，筛选算子，当且仅当`Value`需要被保留时返回`true`；<br />
+`vop: (data) => Value`，Value的识别算子，默认为`Vop`；<br />
+`kop: (data) => Key`，Key的识别算子，默认为`Kop`。
+
+```js
+Canal.of([ 1, 2, 3 ])
+.groupBy(function(d)
+{
+  return d % 2;
+})
+.having(function(grp)
+{
+  return grp.length > 1;
+})
+.values()
+.flatMap()
+.collect();
+```
+```js
+[
+  1,
+  3
 ]
 ```
 
