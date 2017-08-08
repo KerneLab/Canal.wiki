@@ -929,14 +929,11 @@ Canal.of([ 1, 2, 3 ])
 {
   return grp.length > 1;
 })
-.values()
-.flatMap()
 .collect();
 ```
 ```js
 [
-  1,
-  3
+  ["1", [1, 3]]
 ]
 ```
 
