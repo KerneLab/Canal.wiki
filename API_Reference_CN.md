@@ -601,12 +601,13 @@ Canal.of([1, 2, 3, 4]).skip(2).collect();
 ]
 ```
 
-### sortBy(kop1[[,asc1][,kop2[,asc2]...]])
+### sortBy(kop1[[,asc1][,kop2[,asc2]...]] | orders)
 
 > 根据数据数据的Key对数据进行排序。
 
 `kop: (data) => Key`，Key识别算子；<br />
-`asc: Boolean`，`true`表示按照升序排序，`false`表示按降序排序，默认为`true`。
+`asc: Boolean`，`true`表示按照升序排序，`false`表示按降序排序，默认为`true`；<br />
+`orders: Array`，`[kop1[[,asc1][,kop2[,asc2]...]]]`。
 
 ```js
 Canal.of([ {
@@ -667,12 +668,13 @@ Canal.of([3, 4, 2, 1]).sortWith().collect();
 ]
 ```
 
-### stratifyBy(kop1[[,asc1][,kop2[,asc2]...]])
+### stratifyBy(kop1[[,asc1][,kop2[,asc2]...]] | orders)
 
 > 根据数据数据的Key对数据进行排序分层，相同的层级的数据归集到同一个数组中。
 
 `kop: (data) => Key`，Key识别算子；<br />
-`asc: Boolean`，`true`表示按照升序排序，`false`表示按降序排序，默认为`true`。
+`asc: Boolean`，`true`表示按照升序排序，`false`表示按降序排序，默认为`true`；<br />
+`orders: Array`，`[kop1[[,asc1][,kop2[,asc2]...]]]`。
 
 ```js
 Canal.of([ {
