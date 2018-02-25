@@ -1976,3 +1976,36 @@ console.log(none.count());
 _
 0
 ```
+
+### Canal.unit: (data) => data
+
+> 数据到自身的映射。
+
+```js
+console.log(Canal.unit(1));
+```
+```js
+1
+```
+
+### Canal.kop: (array) => Key
+
+> 默认的Key识别算子，将数组映射为第一个元素。
+
+```js
+console.log(Canal.kop([1,"one"]));
+```
+```js
+1
+```
+
+### Canal.vop: (array) => Value
+
+> 默认的Value识别算子，将数组映射为第二个元素。
+
+```js
+console.log(Canal.vop([1,"one"]));
+```
+```js
+one
+```
