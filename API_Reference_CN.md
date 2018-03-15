@@ -1977,6 +1977,21 @@ _
 0
 ```
 
+### Canal.Option([value]): Option
+
+> 根据给定的`value`创建一个`Option`对象，如果`value`不为`null`则返回`Some`对象，否则返回`None`对象。
+
+```js
+var opt1 = Canal.Option(1);
+console.log(opt1.or("_"));
+var opt2 = Canal.Option(null);
+console.log(opt2.or("_"));
+```
+```js
+1
+_
+```
+
 ### Canal.unit: (data) => data
 
 > 数据到自身的映射。
