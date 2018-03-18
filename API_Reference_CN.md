@@ -802,6 +802,23 @@ Canal.of([ 1, 2, 3 ])
 ]
 ```
 
+### zipWithIndex()
+
+> 将上游数据映射成Pair，且Pair的第二个元素为数据的下标。
+
+```js
+Canal.of([ "one", "two", "three" ])
+.zipWithIndex()
+.collect();
+```
+```js
+[
+  ["one", 0],
+  ["two", 1],
+  ["three", 2]
+]
+```
+
 ## Pair中间操作
 
 除了通用的中间操作，Canal还定义了Pair中间操作，这部分操作假设上游提供的数据为Pair。
