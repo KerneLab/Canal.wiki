@@ -804,7 +804,7 @@ Canal.of([ 1, 2, 3 ])
 
 ### zipWithIndex()
 
-> 将上游数据映射成Pair，且Pair的第二个元素为数据的下标。
+> 将上游数据映射成Pair，该Pair的第二个元素为数据的下标。
 
 ```js
 Canal.of([ "one", "two", "three" ])
