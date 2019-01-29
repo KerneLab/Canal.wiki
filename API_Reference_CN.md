@@ -116,11 +116,12 @@ a.take(3); // 获取前3个
 ]
 ```
 
-### Canal.of(source): Canal<[Key, Value]>
+### Canal.of(source[, keys]): Canal<[Key, Value]>
 
 > 将一个对象中的K/V转换为一系列Pair，作为数据源构造一个Canal实例。
 
-`source: Object<Key, Value>`，Map型数据源。
+`source: Object<Key, Value>`，Map型数据源；<br />
+`keys: Array<String>`，映射Key的序列，默认为Map中的所有Key。
 
 ```js
 var a = Canal.of(
@@ -1924,11 +1925,12 @@ var result = Canal.of([
 ]
 ```
 
-### Canal.pairsOfMap(map): Array<[Key, Value]>
+### Canal.pairsOfMap(map[, keys]): Array<[Key, Value]>
 
 > 将一个映射对象转换为由一系列Pair构成的数组。
 
-`map: Object<Key,Value>`，映射对象。
+`map: Object<Key,Value>`，映射对象；<br />
+`keys: Array<String>`，映射Key的序列，默认为Map中的所有Key。
 
 ```js
 Canal.pairsOfMap({
