@@ -1590,6 +1590,43 @@ Canal.wf.lag(function(d){return d.sal;}, 2, "N/A")
 ]
 ```
 
+### Canal.wf.last_value(vop)
+
+> 计算当前窗口中最后一行的值，可以指定`orderBy`，但不能指定`between`。
+
+`vop: (data) => Value`，Value识别算子。
+
+```js
+Canal.of([
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00}
+]).select()
+.window(
+Canal.wf.last_value(function(d){return d.sal;})
+  .partBy(function(d){return d.grp;})
+  .orderBy(function(d){return d.sal;})
+  .as("last_sal")
+).collect();
+```
+```js
+[
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00,"last_sal":1400.00},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00,"last_sal":1400.00},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00,"last_sal":1400.00},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00,"last_sal":1400.00},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00,"last_sal":1400.00},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00,"last_sal":1700.00},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00,"last_sal":1700.00},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00,"last_sal":1700.00}
+]
+```
+
 ### Canal.wf.lead(vop[, offset[, default]])
 
 > 计算当前行之后`offset`行的值，必须指定`orderBy`，但不能指定`between`。
