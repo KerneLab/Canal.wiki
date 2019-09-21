@@ -1262,6 +1262,7 @@ Canal.of([
 `field: String|Vop`，字段选择器，可以是`Vop`，也可以是字符串，表示从源数据中选取的字段名以及目标字段名，建议使用[Canal.field](#canalfieldname-alias-data--value)方法创建。
 
 ```js
+var f = Canal.field;
 Canal.of([
   {"id":"1","grp":"1","rnk":1,"sal":1000.00},
   {"id":"2","grp":"1","rnk":1,"sal":1100.00},
@@ -1406,6 +1407,7 @@ Canal.wf中定义了常用的窗口函数，一般调用形式为：<br />
 > 注：`distinct`取值`true`则不允许在窗口中指定`orderBy`和`between`。
 
 ```js
+var f = Canal.field;
 Canal.of([
   {"id":"1","grp":"1","rnk":1,"sal":1000.00},
   {"id":"2","grp":"1","rnk":1,"sal":1100.00},
