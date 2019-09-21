@@ -1703,6 +1703,43 @@ Canal.wf.lead(function(d){return d.sal;}, 2, "N/A")
 ]
 ```
 
+### Canal.wf.map_part(mapper)
+
+> 将当前窗口中的所有数据行映射为一个值，可以指定`orderBy`，但不能指定`between`。
+
+`mapper: (rows) => Value`，映射算子。
+
+```js
+Canal.of([
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00}
+]).select()
+.window(
+Canal.wf.map_part(function(rows){return rows[1].sal;})
+  .partBy(function(d){return d.grp;})
+  .orderBy(function(d){return d.sal;})
+  .as("sec_sal")
+).collect();
+```
+```js
+[
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00,"sec_sal":1100.00},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00,"sec_sal":1100.00},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00,"sec_sal":1100.00},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00,"sec_sal":1100.00},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00,"sec_sal":1100.00},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00,"sec_sal":1600.00},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00,"sec_sal":1600.00},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00,"sec_sal":1600.00}
+]
+```
+
 ### Canal.wf.max(vop[, cmp])
 
 > 计算窗口中的最大元素。
