@@ -1396,15 +1396,11 @@ Canal.of([
 Canal.wf中定义了常用的窗口函数，一般调用形式为：<br />
 `Canal.wf.FUNC(...).partBy(FIELD,...).orderBy(FIELD,...).rows().between(PRCD,FOLW).as(ALIAS)`
 
-### Canal.wf.count(vop[,distinct[,cmp]])
+### Canal.wf.count([vop])
 
 > 计算窗口中元素的个数。
 
-`vop: (data) => Value`，Value识别算子；<br />
-`distinct: Boolean`，`true`表示计算不重复的元素个数，默认为`false`；<br />
-`cmp: (a, b) => Number`，比较算子。
-
-> 注：`distinct`取值`true`则不允许在窗口中指定`orderBy`和`between`。
+`vop: (data) => Value`，Value识别算子。
 
 ```js
 var f = Canal.field;
@@ -1505,6 +1501,46 @@ Canal.wf.dense_rank()
   {"id":"6","grp":"2","rnk":1,"sal":1500.00,"rank":1},
   {"id":"7","grp":"2","rnk":1,"sal":1600.00,"rank":1},
   {"id":"8","grp":"2","rnk":2,"sal":1700.00,"rank":2}
+]
+```
+
+### Canal.wf.distinct(vop[,cmp])
+
+> 对窗口中的元素去重。
+
+`vop: (data) => Value`，Value识别算子；<br />
+`cmp: (a, b) => Number`，比较算子。
+
+> 注：使用了`distinct`的窗口函数不能指定`orderBy`和`between`。
+
+```js
+var f = Canal.field;
+Canal.of([
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00}
+]).select()
+.window(
+Canal.wf.count(Canal.wf.distinct(f("id")))
+  .partBy(function(d){return d.grp;})
+  .as("count_uniq")
+).collect();
+```
+```js
+[
+  {"id":"1","grp":"1","rnk":1,"sal":1000.00,"count_uniq":3},
+  {"id":"2","grp":"1","rnk":1,"sal":1100.00,"count_uniq":3},
+  {"id":"3","grp":"1","rnk":2,"sal":1200.00,"count_uniq":3},
+  {"id":"4","grp":"1","rnk":2,"sal":1300.00,"count_uniq":3},
+  {"id":"5","grp":"1","rnk":3,"sal":1400.00,"count_uniq":3},
+  {"id":"6","grp":"2","rnk":1,"sal":1500.00,"count_uniq":2},
+  {"id":"7","grp":"2","rnk":1,"sal":1600.00,"count_uniq":2},
+  {"id":"8","grp":"2","rnk":2,"sal":1700.00,"count_uniq":2}
 ]
 ```
 
