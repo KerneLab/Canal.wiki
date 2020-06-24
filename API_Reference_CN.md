@@ -897,7 +897,7 @@ Canal.of([
 Canal.of([
   [0, 1],
   [1, 2]
-]).leftJoin(Canal.of([
+]).fullJoin(Canal.of([
   [1, "a"],
   [2, "b"]
 ])).collect();
