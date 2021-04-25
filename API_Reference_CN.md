@@ -2203,14 +2203,15 @@ one
 
 ```js
 Canal.of([ 
-	{"id":1, "name":"a"},
-	{"id":1, "name":"b"},
-	{"id":2, "name":"c"}
-]).distinct(Canal.cmp("id")).collect();
+  {"id":1, "name":"a"},
+  {"id":1, "name":"b"},
+  {"id":2, "name":"c"}])
+.distinct(Canal.cmp("id"))
+.collect();
 ```
 ```js
 [
-	{"id":1, "name":"a"},
-	{"id":2, "name":"c"}
+  {"id":1, "name":"a"},
+  {"id":2, "name":"c"}
 ]
 ```
