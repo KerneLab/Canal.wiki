@@ -2194,3 +2194,23 @@ console.log(Canal.vop([1,"one"]));
 ```js
 one
 ```
+
+### Canal.cmp(field1[,field2[,...]]): (a,b) => Number
+
+> 返回一个典型的比较器`cmp`，根据给定的属性列表，依次判断两个被比较的对象中对应的属性取值。
+
+`field: String`，对象中的属性名。
+
+```js
+Canal.of([ 
+	{"id":1, "name":"a"},
+	{"id":1, "name":"b"},
+	{"id":2, "name":"c"}
+]).distinct(Canal.cmp("id")).collect();
+```
+```js
+[
+	{"id":1, "name":"a"},
+	{"id":2, "name":"c"}
+]
+```
