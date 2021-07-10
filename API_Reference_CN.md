@@ -520,7 +520,7 @@ Canal.of([1, 2, 3])
 
 > 限制最多将`num`个数据传递给下游。
 
-`num: Integer`，传递数据的最大个数，负数表示不作限制。
+`num: Integer`，传递数据的最大个数，`null`或负数表示不作限制。
 
 ```js
 Canal.of([ 1, 2, 3 ]).limit(2).collect();
