@@ -1274,8 +1274,8 @@ Canal.of([
   {"id":"8","grp":"2","rnk":2,"sal":1700.00}
 ]).select("id",
           f("grp"),
-          f("rnk", "rank"),
-          f(function(d){return d.sal+1000;}, "salplus")
+          f("rnk").as("rank"),
+          f(function(d){return d.sal+1000;}).as("salplus")
 ).collect();
 ```
 ```js
@@ -2036,12 +2036,12 @@ Canal.wf.sum(function(d){return d.sal;})
 
 ## 杂项
 
-### Canal.field(name[, alias]): (data) => Value
+### Canal.field(name): (data) => Value
 
 > 根据字段的名称将其转换成一个字段的提取器，使之能从给定的`data`中返回字段`name`的值。
 
 `name: String|Vop`，字段名称，如果`name`是一个`Vop`，则直接用其作为提取器；<br />
-`alias: String`，字段别名，可选。
+可通过`as`函数为字段设定别名: `Canal.field(someExpr).as("alias")`
 
 ```js
 var f = Canal.field;
@@ -2054,23 +2054,28 @@ var result = Canal.of([
   {"id":"6","grp":"2","rnk":1,"sal":1500.00},
   {"id":"7","grp":"2","rnk":1,"sal":1600.00},
   {"id":"8","grp":"2","rnk":2,"sal":1700.00}
-]).window(
-  Canal.wf.count(f("id"))  // 等价于d=>d["id"]
+]).select(
+  "id",
+  f("grp"),
+  f("rnk").as("rank"),
+  f(function(d){return d.sal+1000;}).as("sal")
+).window(
+  Canal.wf.count(f("id"))
     .partBy(function(d){return d.grp;})
-    .orderBy(function(d){return d.rnk;})
+    .orderBy(function(d){return d.rank;})
     .as("count")
 ).collect();
 ```
 ```js
 [
-  {"id":"1","grp":"1","rnk":1,"sal":1000.00,"count":2},
-  {"id":"2","grp":"1","rnk":1,"sal":1100.00,"count":2},
-  {"id":"3","grp":"1","rnk":2,"sal":1200.00,"count":4},
-  {"id":"4","grp":"1","rnk":2,"sal":1300.00,"count":4},
-  {"id":"5","grp":"1","rnk":3,"sal":1400.00,"count":5},
-  {"id":"6","grp":"2","rnk":1,"sal":1500.00,"count":2},
-  {"id":"7","grp":"2","rnk":1,"sal":1600.00,"count":2},
-  {"id":"8","grp":"2","rnk":2,"sal":1700.00,"count":3}
+  {"id":"1","grp":"1","rank":1,"sal":2000.00,"count":2},
+  {"id":"2","grp":"1","rank":1,"sal":2100.00,"count":2},
+  {"id":"3","grp":"1","rank":2,"sal":2200.00,"count":4},
+  {"id":"4","grp":"1","rank":2,"sal":2300.00,"count":4},
+  {"id":"5","grp":"1","rank":3,"sal":2400.00,"count":5},
+  {"id":"6","grp":"2","rank":1,"sal":2500.00,"count":2},
+  {"id":"7","grp":"2","rank":1,"sal":2600.00,"count":2},
+  {"id":"8","grp":"2","rank":2,"sal":2700.00,"count":3}
 ]
 ```
 
