@@ -2220,3 +2220,22 @@ Canal.of([
   {"id":2, "name":"c"}
 ]
 ```
+
+### Canal.range(begin,until[,step]): Spring
+
+> 返回一个有取值范围的数值发生器。
+
+`begin: Number`，起始取值（包含）；<br />
+`until: Number`，终止取值（不包含）；<br />
+`step: Number`，步长，默认为1。
+
+```js
+Canal.of(Canal.range(1, 5, 2))
+.collect();
+```
+```js
+[
+  1,
+  3
+]
+```
