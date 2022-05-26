@@ -2090,10 +2090,15 @@ Canal.wf.sum(function(d){return d.sal;})
 
 ### Canal.col(name): (data) => Value
 
-> 根据字段的名称将其转换成一个字段的提取器，使之能从给定的`data`中返回字段`name`的值。
+> 根据字段的名称将其转换成一个字段的对象，使之能从给定的`data`中返回字段`name`的值。
 
 `name: String|Vop`，字段名称，如果`name`是一个`Vop`，则直接用其作为提取器；<br />
-可通过`as`函数为字段设定别名: `Canal.col(someExpr).as("alias")`
+字段对象的一些方法：<br />
+>> `.as(alias)`，设定别名，默认与字段名相同；<br />
+>> `.asc()`，设定为升序（默认）；<br />
+>> `.desc()`，设定为降序；<br />
+>> `.nullsFirst()`，设定为null值最先；<br />
+>> `.nullsLast()`，设定为null值最后（默认）。
 
 ```js
 var f = Canal.col;
@@ -2113,8 +2118,8 @@ var result = Canal.of([
   f(function(d){return d.sal+1000;}).as("sal")
 ).window(
   Canal.wf.count(f("id"))
-    .partBy(function(d){return d.grp;})
-    .orderBy(function(d){return d.rank;})
+    .partBy(f(d=>d.grp))
+    .orderBy(f("rank").asc().nullsLast())
     .as("count")
 ).collect();
 ```
