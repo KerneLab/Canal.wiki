@@ -281,6 +281,22 @@ This is 2
 This is 3
 ```
 
+### last([pred]): Option\<Value\>
+
+> 获取末个满足条件的数据，如果存在则返回`Some<Value>`，否则返回`None`。
+
+`pred: (data[,index]) => Boolean`，筛选算子，`index`是数据的序号（从0开始计），返回`true`以表示`data`满足条件，否则返回`false`，默认为`() => true`。
+
+```js
+Canal.of([1, 2, 3])
+.last(function(d) {
+  return d < 3;
+}).get();
+```
+```js
+2
+```
+
 ### reduce(reducer): Option\<Value\>
 
 > 对数据进行归约，并返回归约结果，如果上游数据非空则返回`Some<Value>`，否则返回`None`。
