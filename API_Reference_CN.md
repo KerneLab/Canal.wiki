@@ -1275,7 +1275,7 @@ Canal.of([
 > 从上游数据中选出若干个字段，并创建新的对象传递给下游，若未指定任何参数，则复制各个数据中的所有属性到对应的新对象中。
 
 `fieldsMap: Object`，字段的映射关系，键为映射后的字段别名，值为源数据中的字段名；<br />
-`field: String|Vop`，字段选择器，可以是`Vop`，也可以是字符串，表示从源数据中选取的字段名以及目标字段名，建议使用[Canal.col](#canalcolname-data--value)方法创建。
+`field: String|Vop`，字段选择器，可以是`Vop`，也可以是字符串，表示从源数据中选取的字段名以及目标字段名，使用`"*"`可以快捷引用所有字段；建议使用[Canal.col](#canalcolname-data--value)方法创建。
 
 ```js
 var f = Canal.col;
@@ -2092,7 +2092,7 @@ Canal.wf.sum(function(d){return d.sal;})
 
 > 根据字段的名称将其转换成一个字段的对象，使之能从给定的`data`中返回字段`name`的值。
 
-`name: String|Vop`，字段名称，如果`name`是一个`Vop`，则直接用其作为提取器；<br />
+`name: String|Vop`，字段名称，如果`name`是一个`Vop`，则直接用其作为提取器；`"*"`可以引用所有字段；<br />
 字段对象的一些方法：<br />
 >> `.as(alias)`，设定别名，默认与字段名相同；<br />
 >> `.asc()`，设定为升序（默认）；<br />
@@ -2211,7 +2211,9 @@ _
 
 ### Canal.Option([value]): Option
 
-> 根据给定的`value`创建一个`Option`对象，如果`value`不为`null`则返回`Some`对象，否则返回`None`对象。
+> 根据给定的`value`创建一个`Option`对象，如果`value`不为`null`则返回`Some`对象，否则返回`None`对象。<br />
+Option对象的一些方法：<br />
+>> `.col(name): () => Value`，根据字段的名称将其转换成一个字段的对象，使之能从当前Option的取值对象中返回字段`name`的值，这为计算JOIN操作的结果时提供了一定的便捷；`"*"`可引用所有字段。
 
 ```js
 var opt1 = Canal.Option(1);
