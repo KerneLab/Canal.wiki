@@ -2184,6 +2184,7 @@ Canal.pairsOfMap([
 ```js
 var some = Canal.Some(1);
 console.log(some.or("_"));
+console.log(some.orElse(Canal.Some(2)).get());
 some.map(function(d){
   return d + 1;
 }).foreach(function(d){
@@ -2191,6 +2192,7 @@ some.map(function(d){
 });
 ```
 ```js
+1
 1
 2
 ```
@@ -2202,10 +2204,12 @@ some.map(function(d){
 ```js
 var none = Canal.None();
 console.log(none.or("_"));
+console.log(none.orElse(Canal.Some(2)).get());
 console.log(none.count());
 ```
 ```js
 _
+2
 0
 ```
 
