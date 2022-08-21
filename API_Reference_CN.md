@@ -178,23 +178,6 @@ try{
 
 Canal定义了一组终结操作，这些操作会对上游Canal的数据进行运算，并返回Array、Map等实际的值数据。
 
-### batch(size, action)
-
-> 将上游数据分成一批一批，每一批`size`个数据，并交由`action`进行处理。
-
-`size: Integer`，每一批数据的个数；
-`action: (Canal) => Void`，对每一批数据进行的处理。
-
-```js
-Canal.of([1, 2, 3]).batch(2, function(c) {
-  console.log(c.collect());
-});
-```
-```js
-[1, 2]
-[3]
-```
-
 ### collect(): Array\<Value\>
 
 > 收集Canal中的数据到一个数组中，并返回该数组。
@@ -396,6 +379,22 @@ Canal.of([
 ## 通用中间转换
 
 Canal定义了一组中间转换操作，区别于终结操作，这些操作只会返回一个新的Canal实例，以便衔接后续的操作，而不会即时对操作进行计算，亦即所谓的惰性计算；由于触发真正的计算需要调用终结操作，下文均以`collect()`作为终结操作来说明数据转换的结果。
+
+### batch(size)
+
+> 将上游数据分成一批一批，每一批`size`个数据，并传递给下游进行处理。
+
+`size: Integer`，每一批数据的个数。
+
+```js
+Canal.of([1, 2, 3]).batch(2).foreach(function(c){
+  console.log(c.collect());
+});
+```
+```js
+[1, 2]
+[3]
+```
 
 ### cartesian(that)
 
