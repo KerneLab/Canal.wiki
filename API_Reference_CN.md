@@ -380,22 +380,6 @@ Canal.of([
 
 Canal定义了一组中间转换操作，区别于终结操作，这些操作只会返回一个新的Canal实例，以便衔接后续的操作，而不会即时对操作进行计算，亦即所谓的惰性计算；由于触发真正的计算需要调用终结操作，下文均以`collect()`作为终结操作来说明数据转换的结果。
 
-### batch(size)
-
-> 将上游数据分成一批一批，每一批`size`个数据，并传递给下游进行处理。
-
-`size: Integer`，每一批数据的个数。
-
-```js
-Canal.of([1, 2, 3]).batch(2).foreach(function(c){
-  console.log(c.collect());
-});
-```
-```js
-[1, 2]
-[3]
-```
-
 ### cartesian(that)
 
 > 与另一个Canal实例做笛卡尔积，结果为本Canal与另一个Canal的元素构成的Pair，形如`[ValueL, ValueR]`。
@@ -634,6 +618,22 @@ Canal.of([1, 2, 3, 4]).skip(2).collect();
   3,
   4
 ]
+```
+
+### slice(size)
+
+> 将上游数据切分成若干段，每段不超过`size`个数据，并传递给下游进行处理。
+
+`size: Integer`，每一段数据的个数。
+
+```js
+Canal.of([1, 2, 3]).slice(2).foreach(function(c){
+  console.log(c.collect());
+});
+```
+```js
+[1, 2]
+[3]
 ```
 
 ### sortBy(kop1[[,asc1][,kop2[,asc2]...]] | orders)
