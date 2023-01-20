@@ -620,20 +620,21 @@ Canal.of([1, 2, 3, 4]).skip(2).collect();
 ]
 ```
 
-### slice(size)
+### sliding(size[, step])
 
-> 将上游数据切分成若干段，每段不超过`size`个数据，并传递给下游进行处理。
+> 构造一个最多可容纳`size`个数据的窗口，将窗口中的数据传递给下游进行处理，并移动窗口`step`步长。
 
-`size: Integer`，每一段数据的个数。
+`size: Integer`，每个窗口的最大数据个数，必须为正数；
+`step: Integer`，窗口滑动的步长，必须为正数，默认为`size`。
 
 ```js
-Canal.of([1, 2, 3]).slice(2).foreach(function(c){
+Canal.of([1, 2, 3, 4]).sliding(3, 2).foreach(function(c){
   console.log(c.collect());
 });
 ```
 ```js
-[1, 2]
-[3]
+[1, 2, 3]
+[3, 4]
 ```
 
 ### sortBy(kop1[[,asc1][,kop2[,asc2]...]] | orders)
