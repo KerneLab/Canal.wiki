@@ -629,7 +629,7 @@ Canal.of([1, 2, 3, 4]).skip(2).collect();
 
 ```js
 Canal.of([1, 2, 3, 4]).sliding(3, 2).foreach(function(c){
-  console.log(c.collect());
+  console.log(c);
 });
 ```
 ```js
