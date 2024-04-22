@@ -819,6 +819,26 @@ Canal.of([1, 2, 3])
 ]
 ```
 
+### until(pred[,drop])
+
+> 将数据传递给下游，直到某个数据满足了`pred`条件；如果`drop`给定为一个数组，则当有数据满足了`pred`，会将其以`Some(d)`的形式存入`drop[0]`，否则`None`将被存入`drop[0]`。
+
+`pred: (data[,index]) => Boolean`，筛选算子，当且仅当`data`需要被保留时返回`true`，`index`是数据的序号（从0开始计）；<br />
+`drop: Array`，用于存放满足了pred的那个数据的数组。
+
+```js
+Canal.of([ 1, 2, 3 ])
+.until(function(d){
+  return d > 2;
+}).collect();
+```
+```js
+[
+  1,
+  2
+]
+```
+
 ### zip(that)
 
 > 与另一个Canal实例做拉链操作，即形成一个新的Canal<[Key,Value]>实例，其中Key为本Canal的元素，Value为彼Canal对应位置的元素。
