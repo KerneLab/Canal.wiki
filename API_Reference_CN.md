@@ -241,15 +241,18 @@ Canal.of([1, 2, 3])
 2
 ```
 
-### fold(zero, folder): R
+### fold(zero, folder[, until]): R | Option<R>
 
-> 对数据进行折叠，并返回折叠得到最终的值。
+> 对数据进行折叠<br/>
+> 如果未指定终止条件，且`zero`不是函数，则返回折叠得到最终的值；<br/>
+> 如果指定了终止条件，或者`zero`为函数，则仅当`until`满足时，返回Some<R>，否则返回None。
 
-`zero: R`，折叠的初始值；<br />
-`folder: (last, data) => R`，折叠算子。
+`zero: R | ()=>R`，折叠的初始值，或初始值生成算子；<br />
+`folder: (last, data) => R`，折叠算子<br/>
 * `last: R`，上一次折叠的结果，初次折叠取值为`zero`；
 * `data: Value`，本次折叠所需要处理的数据；
-* `R`，折叠返回的数据，如果不返回（或返回`undefined`），则默认取last作为返回值。
+* `R`，折叠返回的数据，如果不返回（或返回`undefined`），则默认取last作为返回值。<br/>
+`until: (res) => Boolean`，终止算子，如果规约结果满足条件，则返回`true`。<br/>
 
 注：`R`与`Value`的类型可以不同。
 
@@ -297,13 +300,13 @@ Canal.of([1, 2, 3])
 2
 ```
 
-### reduce(reducer[,until]): Option\<Value\>
+### reduce(reducer[, until]): Option\<Value\>
 
 > 对数据进行归约，并返回归约结果，如果上游数据非空则返回`Some<Value>`，否则返回`None`；
 > 如果指定了`until`条件，则仅当until条件满足时，才返回`Some<Value>`，否则返回`None`。
 
-`reducer: (a, b) => c`，归约算子，将`a`与`b`归约为`c`；
-`until: (d) => Boolean`，终止条件，当规约结果满足条件时返回`true`。
+`reducer: (a, b) => c`，归约算子，将`a`与`b`归约为`c`；<br/>
+`until: (res) => Boolean`，终止条件，当规约结果满足条件时返回`true`。
 
 注：`a`、`b`和`c`的类型必须一致（如需不一致，请使用`fold`方法），且归约过程满足交换律与结合律。
 
