@@ -266,6 +266,22 @@ Canal.of([1, 2, 3])
 6
 ```
 
+### forall(cond)
+
+> 判断是否所有数据都满足给定的条件。
+
+`cond: data => Boolean`，判断条件。
+
+```js
+Canal.of([1, 2, 3])
+.forall(function(d){
+  return d > 0;
+});
+```
+```js
+true
+```
+
 ### foreach(action)
 
 > 对每个数据执行特定的动作。
