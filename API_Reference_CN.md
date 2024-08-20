@@ -879,6 +879,23 @@ Canal.of([ 1, 2, 3 ])
 ]
 ```
 
+### zipWithEnd()
+
+> 将上游数据映射成Pair，该Pair的第二个元素表示当前数据是否为最后一个数据。
+
+```js
+Canal.of([ "one", "two", "three" ])
+.zipWithEnd()
+.collect();
+```
+```js
+[
+  ["one", false],
+  ["two", false],
+  ["three", true]
+]
+```
+
 ### zipWithIndex()
 
 > 将上游数据映射成Pair，该Pair的第二个元素为数据的下标。
