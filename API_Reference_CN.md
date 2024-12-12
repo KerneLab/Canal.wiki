@@ -592,6 +592,35 @@ Canal.of([ 1, 2, 3 ])
 ]
 ```
 
+### mapWithState(state,mapper)
+
+> 根据给定的附加状态，对数据进行映射转换。
+
+`state: Object|()=>State`，附加状态（或其生成器）；
+`mapper: (data[,state[,index]]) => Value`，映射算子。
+* `data`，数据本身；
+* `state`，附加的状态；
+* `index`，数据的序号（从0开始计）；
+* `Value`，映射后的数据。
+
+```js
+Canal.of([ 1, 2, 3 ])
+.mapWithState([null], function(d, s) {
+  try {
+    return [d, s[0]];
+  } finally {
+    s[0] = d;
+  }
+}).collect();
+```
+```js
+[
+  [1, null],
+  [2, 1],
+  [3, 2]
+]
+```
+
 ### peek(action)
 
 > 在下游接收数据后，对该数据执行特定的动作。
