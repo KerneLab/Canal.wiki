@@ -908,6 +908,26 @@ Canal.of([ 1, 2, 3 ])
 ]
 ```
 
+### zipOuter(that)
+
+> 与另一个Canal实例做拉链操作，即形成一个新的Canal<[Option<Key>,Option<Value>]>实例，其中Key为本Canal的元素，Value为彼Canal对应位置的元素；如果两侧元素数量不同，`None`将被填充到缺失一侧的对应位置上。
+
+`that: Canal<Value>`，待执行拉链操作的Canal实例。
+
+```js
+Canal.of([ 1, 2 ])
+.zipOuter(Canal.of([ "A", "B", "C" ]))
+.unpack(function(l,r){return [l.or(0),r.or("_")];})
+.collect();
+```
+```js
+[
+  [1, "A"],
+  [2, "B"],
+  [0, "C"]
+]
+```
+
 ### zipWithIndex()
 
 > 将上游数据映射成Pair，该Pair的第二个元素为数据的下标。
